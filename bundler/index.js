@@ -134,23 +134,21 @@ function dev() {
 
 /**
  * PHPUnit (grunt `test` parity, jshint dropped).
+ *
+ * @param {boolean} testdox Use the verbose --testdox report. Dots
+ *                          (default PHPUnit output) in build pipelines,
+ *                          testdox for `bun run test`.
  */
-async function test() {
+async function test(testdox = true) {
   if (!existsSync("vendor/bin/phpunit")) {
     log("PHPUnit not found — run `composer install` first.", "w");
     process.exit(1);
   }
-  const result = await spawnAsync(
-    "vendor/bin/phpunit",
-    [
-      "--configuration",
-      "tests/php/phpunit.xml",
-      "--testdox",
-      "--colors=always",
-    ],
-    "PHPUnit",
-    false,
-  );
+  const args = ["--configuration", "tests/php/phpunit.xml", "--colors=always"];
+  if (testdox) {
+    args.push("--testdox");
+  }
+  const result = await spawnAsync("vendor/bin/phpunit", args, "PHPUnit", false);
   if (result.stdout.trim()) {
     console.log(result.stdout.trim());
   }
@@ -200,7 +198,7 @@ const mode = process.argv[2] || "dev";
 const modes = {
   dev: () => dev(),
   build: async () => {
-    await test();
+    await test(false);
     await build("github", false);
     await build("wporg", false);
   },

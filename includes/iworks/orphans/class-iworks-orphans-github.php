@@ -132,7 +132,7 @@ class iworks_orphans_github {
 			$this->repository
 		);
 		// Get the response from the API
-		$request = wp_remote_get( $request_uri );
+		$request = wp_safe_remote_get( $request_uri );
 		// If the API response has an error code, stop
 		$response_codes = wp_remote_retrieve_response_code( $request );
 		if ( $response_codes < 200 || $response_codes >= 300 ) {

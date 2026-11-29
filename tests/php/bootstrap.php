@@ -269,6 +269,38 @@ function get_option( $name, $default = false ) {
 	global $test_orphan_options;
 	return $test_orphan_options[ $name ] ?? $default;
 }
+function home_url( $path = '' ) {
+	global $test_home_url;
+	$url = $test_home_url ?? 'https://example.org';
+	if ( '' !== $path ) {
+		$url = rtrim( $url, '/' ) . '/' . ltrim( $path, '/' );
+	}
+	return $url;
+}
+function wp_hash( $data, $scheme = 'auth' ) {
+	return hash_hmac( 'md5', $data, 'test-salt-' . $scheme );
+}
+/**
+ * Mirrors core sanitize_file_name() (WP 6.x) for filename security tests:
+ * removes accents, path traversal separators, quotes, collapses dots and
+ * whitespace — the same reductions the real header boundary performs.
+ */
+function sanitize_file_name( $filename ) {
+	// remove_accents() equivalent (iconv-based, as core's fallback).
+	if ( function_exists( 'iconv' ) ) {
+		$translit = @iconv( 'UTF-8', 'ASCII//TRANSLIT//IGNORE', $filename );
+		if ( false !== $translit && '' !== trim( $translit ) ) {
+			$filename = $translit;
+		}
+	}
+	$special_chars = array( '?', '[', ']', '/', '\\', '=', '<', '>', ':', ';', ',', "'", '"', '&', '$', '#', '*', '(', ')', '|', '~', '`', '!', '{', '}', '%', '+', '’', '«', '»', '”', '“', chr( 0 ) );
+	$filename      = str_replace( $special_chars, '', $filename );
+	$filename      = str_replace( array( '%20', '+' ), '-', $filename );
+	$filename      = preg_replace( '/\.{2,}/', '.', $filename );
+	$filename      = preg_replace( '/[\r\n\t -]+/', '-', $filename );
+	$filename      = trim( $filename, '.-_' );
+	return $filename;
+}
 
 /**
  * Minimal iworks_options stand-in: get_option()/get_all_options() backed by

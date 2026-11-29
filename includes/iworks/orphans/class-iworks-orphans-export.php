@@ -121,13 +121,7 @@ jQuery(document).ready(function($) {
 		/**
 		 * filename
 		 */
-		$filename = sanitize_file_name(
-			sprintf(
-				'%s-%s.json',
-				get_option( 'blogname' ),
-				gmdate( 'c' )
-			)
-		);
+		$filename = $this->build_filename();
 		/**
 		 * export file
 		 */
@@ -140,6 +134,39 @@ jQuery(document).ready(function($) {
 		header( 'Pragma: public' );
 		echo json_encode( $data, JSON_PRETTY_PRINT );
 		exit;
+	}
+
+	/**
+	 * Builds a safe download filename for the export file.
+	 *
+	 * Shape: sierotki-{blogname}-{date}-{site-hash}.json
+	 *
+	 * - `sierotki` fixed prefix,
+	 * - lowercased site title (decorative, human-recognizable),
+	 * - ISO date (download timestamp),
+	 * - short HMAC of the site URL — disambiguates sites without
+	 *   leaking the URL itself.
+	 *
+	 * `sanitize_file_name()` runs last and is the security boundary:
+	 * it strips path separators, quotes, and control characters, so
+	 * the result is safe to embed in the `Content-Disposition` header.
+	 *
+	 * @since 3.5.2
+	 *
+	 * @return string Sanitized filename.
+	 */
+	public function build_filename() {
+		return sanitize_file_name(
+			sprintf(
+				'sierotki-%s-%s-%s.json',
+				// Core's sanitize_file_name() does not remove control
+				// characters; strip them here so nothing beyond the
+				// conservative header-safe set can survive.
+				preg_replace( '/[\x00-\x1f\x7f]/', '', mb_strtolower( get_option( 'blogname' ) ) ),
+				gmdate( 'c' ),
+				substr( wp_hash( home_url() ), 0, 8 )
+			)
+		);
 	}
 
 	/**

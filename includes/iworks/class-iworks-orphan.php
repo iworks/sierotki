@@ -415,23 +415,6 @@ class iworks_orphan {
 		$re      = '/(' . $this->nbsp_placeholder . ')([aiouwz]) +/i';
 		$content = preg_replace( $re, '$1$2' . $this->nbsp_placeholder, $content );
 		/**
-		 * bring back styles & scripts
-		 */
-		if ( ! empty( $exceptions ) && is_array( $exceptions ) ) {
-			foreach ( $exceptions as $key => $one ) {
-				$re      = sprintf( '/%s/', $key );
-				$content = preg_replace( $re, $one, $content );
-			}
-		}
-		/**
-		 * revert replaced attributes
-		 */
-		if ( ! empty( $attributes ) ) {
-			foreach ( $attributes as $to_change => $part ) {
-				$content = str_replace( $part, $to_change, $content );
-			}
-		}
-		/**
 		 * year short version
 		 *
 		 * @since 3.0.4

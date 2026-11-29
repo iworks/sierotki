@@ -101,6 +101,8 @@ Older changelog entries (3.2.x and below) live in [CHANGELOG.md](https://github.
 
 = 3.5.2 - PLUGIN_RELEASE_DATE =
 * Fixed the protected-tags depth tracker for rawtext elements - adding a rawtext tag (`textarea`, `title`, `xmp`, `noembed`, `noframes`, `plaintext`) to the `iworks/orphans/protected-tags` filter left the tag depth stuck, silently disabling orphan replacement for the rest of the document. Rawtext elements are now excluded from depth tracking, as the HTML API parses them as a single atomic token.
+* The settings-export file is now prefixed with `sierotki-`, and the lowercased site name plus a short site-identifier hash in the filename are fully sanitized.
+* Hardened the GitHub update check by switching to `wp_safe_remote_get()`.
 
 = 3.5.1 - 2026-11-12 =
 * Fixed broken Divi parent modules with child shortcodes - content containing raw shortcode syntax is now skipped entirely, because the HTML parser re-encoded its quotes into `&quot;` entities, which broke attributes downstream (titles cut to the first word, image URLs wrapped in quotes, "An error occurred" in the Visual Builder). Child modules are still processed when their rendered content passes through later filters.
