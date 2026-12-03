@@ -1094,6 +1094,12 @@ class iworks_orphan {
 			}
 			$filesystem = new WP_Filesystem_Direct( true );
 			foreach ( $files_with_path as $file ) {
+				// Paths with null bytes throw a ValueError in is_file()
+				// on PHP 8.6+ (earlier versions returned false). Treat
+				// them like any other unreadable path.
+				if ( ! is_string( $file ) || str_contains( $file, "\0" ) ) {
+					continue;
+				}
 				if ( is_file( $file ) && is_readable( $file ) ) {
 					$data = preg_split( '/[\r\n]/', $filesystem->get_contents( $file ) );
 					foreach ( $data as $term ) {
