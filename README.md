@@ -220,7 +220,7 @@ environment variable to point at another checkout (or its extracted
 `wp-includes`); without either, entity-decoding tests cannot run.
 
 CI runs the suite on every push to `master` and every pull request
-(PHP 8.0–8.5 matrix, see `.github/workflows/tests.yml`).
+(PHP 8.2–8.6 matrix, see `.github/workflows/tests.yml`).
 
 To run a single group:
 

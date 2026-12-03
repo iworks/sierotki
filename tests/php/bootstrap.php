@@ -360,6 +360,9 @@ class OrphanFakeOptions {
 $wp_includes = getenv( 'ORPHANS_TEST_WP_PATH' );
 if ( false === $wp_includes || '' === $wp_includes || ! is_dir( $wp_includes ) ) {
 	$wp_includes = dirname( IWORKS_ORPHANS_PLUGIN_DIR, 3 ) . '/wp-includes';
+} elseif ( is_dir( $wp_includes . '/wp-includes' ) ) {
+	// A WordPress root was given instead of its wp-includes directory.
+	$wp_includes .= '/wp-includes';
 }
 if ( ! class_exists( 'WP_HTML_Tag_Processor' ) && is_dir( $wp_includes ) ) {
 	require $wp_includes . '/class-wp-token-map.php';

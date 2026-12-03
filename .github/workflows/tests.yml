@@ -47,9 +47,13 @@ jobs:
             unzip -q /tmp/wordpress.zip -d /tmp/wp-extract
             rm -rf "${WP_DIR}/wp-includes"
             cp -r /tmp/wp-extract/wordpress/wp-includes "${WP_DIR}/wp-includes"
+            # The test bootstrap also loads WP_Filesystem_Direct from wp-admin.
+            mkdir -p "${WP_DIR}/wp-admin/includes"
+            cp /tmp/wp-extract/wordpress/wp-admin/includes/class-wp-filesystem-base.php "${WP_DIR}/wp-admin/includes/"
+            cp /tmp/wp-extract/wordpress/wp-admin/includes/class-wp-filesystem-direct.php "${WP_DIR}/wp-admin/includes/"
             rm -rf /tmp/wp-extract /tmp/wordpress.zip
           fi
-          echo "path=${WP_DIR}" >> "$GITHUB_OUTPUT"
+          echo "path=${WP_DIR}/wp-includes" >> "$GITHUB_OUTPUT"
 
       - name: Install Composer dependencies
         run: composer install --prefer-dist --no-interaction --no-progress
