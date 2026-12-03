@@ -1,17 +1,110 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Plugins - Orphans - Stable (latest release)\n"
+"Project-Id-Version: Plugins - Orphans - Development (trunk)\n"
 "Report-Msgid-Bugs-To: \n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T08:36:21+00:00\n"
-"PO-Revision-Date: 2026-12-03 09:48+0100\n"
+"POT-Creation-Date: 2026-12-03T10:06:18+00:00\n"
+"PO-Revision-Date: 2026-12-03 10:05:54+0000\n"
 "Language: pl\n"
 "Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: GlotPress/4.1.0\n"
+
+#: includes/iworks/orphans/class-iworks-orphans-site-health.php:325
+msgid "The plugin is active and its replacement rules apply to the current site language configuration."
+msgstr "Wtyczka jest włączona, a jej reguły zastępowania mają zastosowanie do aktualnej konfiguracji językowej witryny."
+
+#: includes/iworks/orphans/class-iworks-orphans-site-health.php:316
+msgid "The Orphans plugin is handling this site language"
+msgstr "Wtyczka Orphans umie obsługiwać język witryny"
+
+#. translators: %1$s: selected language file code.
+#: includes/iworks/orphans/class-iworks-orphans-site-health.php:304
+#, php-format
+msgid "The \"Language File\" option is set to %1$s, but the plugin does not ship term files for it. The plugin will rely only on your own defined orphans."
+msgstr "Opcja „Plik językowy” ma wartość %1$s, ale wtyczka nie zawiera odpowiednich plików wyrazów . Wtyczka będzie korzystać wyłącznie z twoich własnych, zdefiniowanych sierotek."
+
+#: includes/iworks/orphans/class-iworks-orphans-site-health.php:293
+msgid "The Orphans plugin has no rules for the selected language file"
+msgstr "Wtyczka „Orphans” nie zawiera żadnych reguł dla wybranego pliku językowego"
+
+#: includes/iworks/orphans/class-iworks-orphans-site-health.php:267
+#: includes/iworks/orphans/class-iworks-orphans-site-health.php:311
+msgid "Open the Orphans settings"
+msgstr "Otwórz ustawienia Sierotek"
+
+#. translators: %1$s: current site locale code.
+#: includes/iworks/orphans/class-iworks-orphans-site-health.php:260
+#, php-format
+msgid "Your site locale is %1$s, but the plugin only applies Polish and Czech rules unless the \"Ignore Language\" option is enabled. Right now the plugin is active but does not change anything on your site."
+msgstr "Ustawienie jeżykowe witryny to %1$s, ale wtyczka stosuje tylko zasady polskie i czeskie, chyba że włączona jest opcja „Ignoruj język”. W tej chwili wtyczka jest włączona, ale nie wprowadza żadnych zmian w treści witryny."
+
+#: includes/iworks/orphans/class-iworks-orphans-site-health.php:249
+msgid "The Orphans plugin is not handling this site language"
+msgstr "Wtyczka Sierotki nie obsługuje języka witryny"
+
+#: includes/iworks/orphans/class-iworks-orphans-site-health.php:205
+msgid "Excluded CSS classes"
+msgstr "Wykluczone klasy CSS"
+
+#: includes/iworks/orphans/class-iworks-orphans-site-health.php:196
+msgid "Replacement targets"
+msgstr "Cele do zmiany"
+
+#: includes/iworks/orphans/class-iworks-orphans-site-health.php:182
+msgid "Loaded orphan terms"
+msgstr "Załadowane sierotki"
+
+#: includes/iworks/orphans/class-iworks-orphans-site-health.php:173
+msgid "Resolved term file"
+msgstr "Plik z sierotkami"
+
+#: includes/iworks/orphans/class-iworks-orphans-site-health.php:159
+msgid "None"
+msgstr "Brak"
+
+#: includes/iworks/orphans/class-iworks-orphans-site-health.php:143
+msgid "Language handling"
+msgstr "Obsługa języków"
+
+#: includes/iworks/orphans/class-iworks-orphans-site-health.php:140
+msgid "No"
+msgstr "Nie"
+
+#: includes/iworks/orphans/class-iworks-orphans-site-health.php:140
+msgid "Yes"
+msgstr "Tak"
+
+#: includes/iworks/orphans/class-iworks-orphans-site-health.php:135
+msgid "Site locale"
+msgstr "Ustawienia regionalne witryny"
+
+#: includes/iworks/orphans/class-iworks-orphans-site-health.php:132
+msgid "Not handled — plugin does nothing for this language"
+msgstr "Nie obsługiwane — wtyczka nie działa w tym języku"
+
+#: includes/iworks/orphans/class-iworks-orphans-site-health.php:131
+msgid "Handled"
+msgstr "Obsługiwane"
+
+#: includes/iworks/orphans/class-iworks-orphans-site-health.php:92
+msgid "Shows the configuration of the Orphans plugin."
+msgstr "Pokazuje konfigurację wtyczki Sierotki."
+
+#: includes/iworks/orphans/class-iworks-orphans-site-health.php:75
+msgid "Orphans language configuration"
+msgstr "Konfiguracja języka we wtyczce Sierotki"
+
+#: etc/options.php:364
+msgid "Use a comma to separate CSS class names. Elements carrying one of these classes (and their descendants) are not replaced. The class \"skip-orphans-check\" always works, even when this field is empty."
+msgstr "Użyj przecinka, żeby oddzielić nazwy klas CSS. Elementy z jedną z tych klas (i ich potomkowie) nie są zastępowane. Klasa „skip-orphans-check” zawsze działa, nawet jeśli to pole jest puste."
+
+#: etc/options.php:362
+msgid "Excluded CSS Classes"
+msgstr "Wykluczone klasy CSS"
 
 #: includes/iworks/integrations/class-iworks-orphans-integration-secure-custom-fields.php:66
 msgid "Secure Custom Fields"
@@ -308,6 +401,10 @@ msgstr "Włącz obsługę sierotek w tytule widżetu."
 msgid "Allow to keep together phone number or strings with space between numbers."
 msgstr "Pozwala na nierozdzielanie numeru telefonu oraz liczb między którymi jest spacja."
 
+#: etc/options.php:331
+msgid "Keep Numbers Together"
+msgstr "Trzymaj liczby razem"
+
 #. Author URI of the plugin
 #: sierotki.php
 msgid "http://iworks.pl/"
@@ -357,10 +454,6 @@ msgstr "Użyj przecinka do oddzielenia sierot."
 msgid "User Definied Orphans"
 msgstr "Własna definicja sierotek"
 
-#: etc/options.php:331
-msgid "Keep Numbers Together"
-msgstr "Trzymaj liczby razem"
-
 #: etc/options.php:186
 msgid "Enabled the substitution of orphans in the content."
 msgstr "Włącz obsługę sierotek w treści."
@@ -386,96 +479,3 @@ msgstr ""
 #: sierotki.php
 msgid "PLUGIN_TAGLINE"
 msgstr ""
-
-#: etc/options.php:362
-msgid "Excluded CSS Classes"
-msgstr "Wykluczone klasy CSS"
-
-#: etc/options.php:364
-msgid "Use a comma to separate CSS class names. Elements carrying one of these classes (and their descendants) are not replaced. The class \"skip-orphans-check\" always works, even when this field is empty."
-msgstr "Oddziel przecinkami nazwy klas CSS. Elementy posiadające jedną z tych klas (wraz z elementami podrzędnymi) nie będą objęte zamianą. Klasa \"skip-orphans-check\" działa zawsze, nawet gdy to pole jest puste."
-
-#: includes/iworks/orphans/class-iworks-orphans-site-health.php:75
-msgid "Orphans language configuration"
-msgstr "Konfiguracja językowa Sierotek"
-
-#: includes/iworks/orphans/class-iworks-orphans-site-health.php:92
-msgid "Shows the configuration of the Orphans plugin."
-msgstr "Pokazuje konfigurację wtyczki Sierotki."
-
-#: includes/iworks/orphans/class-iworks-orphans-site-health.php:131
-msgid "Handled"
-msgstr "Obsługiwane"
-
-#: includes/iworks/orphans/class-iworks-orphans-site-health.php:132
-msgid "Not handled — plugin does nothing for this language"
-msgstr "Nieobsługiwany — wtyczka nie wykonuje żadnych zamian dla tego języka"
-
-#: includes/iworks/orphans/class-iworks-orphans-site-health.php:135
-msgid "Site locale"
-msgstr "Język witryny"
-
-#: includes/iworks/orphans/class-iworks-orphans-site-health.php:140
-msgid "Yes"
-msgstr "Tak"
-
-#: includes/iworks/orphans/class-iworks-orphans-site-health.php:140
-msgid "No"
-msgstr "Nie"
-
-#: includes/iworks/orphans/class-iworks-orphans-site-health.php:143
-msgid "Language handling"
-msgstr "Obsługa języka"
-
-#: includes/iworks/orphans/class-iworks-orphans-site-health.php:159
-msgid "None"
-msgstr "Brak"
-
-#: includes/iworks/orphans/class-iworks-orphans-site-health.php:173
-msgid "Resolved term file"
-msgstr "Rozpoznany plik terminów"
-
-#: includes/iworks/orphans/class-iworks-orphans-site-health.php:182
-msgid "Loaded orphan terms"
-msgstr "Wczytane wyrazy sierotek"
-
-#: includes/iworks/orphans/class-iworks-orphans-site-health.php:196
-msgid "Replacement targets"
-msgstr "Miejsca zamiany"
-
-#: includes/iworks/orphans/class-iworks-orphans-site-health.php:205
-msgid "Excluded CSS classes"
-msgstr "Wykluczone klasy CSS"
-
-#: includes/iworks/orphans/class-iworks-orphans-site-health.php:249
-msgid "The Orphans plugin is not handling this site language"
-msgstr "Wtyczka Sierotki nie obsługuje języka tej witryny"
-
-#. translators: %1$s: current site locale code.
-#: includes/iworks/orphans/class-iworks-orphans-site-health.php:260
-#, php-format
-msgid "Your site locale is %1$s, but the plugin only applies Polish and Czech rules unless the \"Ignore Language\" option is enabled. Right now the plugin is active but does not change anything on your site."
-msgstr "Język witryny to %1$s, ale wtyczka stosuje reguły polskie i czeskie tylko wtedy, gdy opcja „Ignoruj język” jest włączona. Obecnie wtyczka jest włączona, ale nie zmienia niczego w witrynie."
-
-#: includes/iworks/orphans/class-iworks-orphans-site-health.php:267
-#: includes/iworks/orphans/class-iworks-orphans-site-health.php:311
-msgid "Open the Orphans settings"
-msgstr "Otwórz ustawienia Sierotek"
-
-#: includes/iworks/orphans/class-iworks-orphans-site-health.php:293
-msgid "The Orphans plugin has no rules for the selected language file"
-msgstr "Wtyczka Sierotki nie ma reguł dla wybranego pliku językowego"
-
-#. translators: %1$s: selected language file code.
-#: includes/iworks/orphans/class-iworks-orphans-site-health.php:304
-#, php-format
-msgid "The \"Language File\" option is set to %1$s, but the plugin does not ship term files for it. The plugin will rely only on your own defined orphans."
-msgstr "Opcja „Plik językowy” jest ustawiona na %1$s, ale wtyczka nie zawiera plików wyrazów. Wtyczka będzie opierać się wyłącznie na własnych definicjach sierotek."
-
-#: includes/iworks/orphans/class-iworks-orphans-site-health.php:316
-msgid "The Orphans plugin is handling this site language"
-msgstr "Wtyczka Sierotki obsługuje język tej witryny"
-
-#: includes/iworks/orphans/class-iworks-orphans-site-health.php:325
-msgid "The plugin is active and its replacement rules apply to the current site language configuration."
-msgstr "Wtyczka jest aktywna, a jej reguły zamiany stosowane są do bieżącej konfiguracji językowej witryny."
