@@ -451,7 +451,7 @@ msgstr ""
 msgid "The Orphans plugin is not handling this site language"
 msgstr ""
 
-#. translators: %s: current site locale code.
+#. translators: %1$s: current site locale code.
 #: includes/iworks/orphans/class-iworks-orphans-site-health.php:260
 #, php-format
 msgid "Your site locale is %1$s, but the plugin only applies Polish and Czech rules unless the \"Ignore Language\" option is enabled. Right now the plugin is active but does not change anything on your site."
@@ -466,7 +466,7 @@ msgstr ""
 msgid "The Orphans plugin has no rules for the selected language file"
 msgstr ""
 
-#. translators: %s: selected language file code.
+#. translators: %1$s: selected language file code.
 #: includes/iworks/orphans/class-iworks-orphans-site-health.php:304
 #, php-format
 msgid "The \"Language File\" option is set to %1$s, but the plugin does not ship term files for it. The plugin will rely only on your own defined orphans."

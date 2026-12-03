@@ -256,7 +256,7 @@ class iworks_sierotki_site_health {
 				'description' => sprintf(
 					'<p>%s</p>',
 					sprintf(
-						/* translators: %s: current site locale code. */
+						/* translators: %1$s: current site locale code. */
 						esc_html__( 'Your site locale is %1$s, but the plugin only applies Polish and Czech rules unless the "Ignore Language" option is enabled. Right now the plugin is active but does not change anything on your site.', 'sierotki' ),
 						'<code>' . esc_html( $locale ) . '</code>'
 					)
@@ -300,7 +300,7 @@ class iworks_sierotki_site_health {
 				'description' => sprintf(
 					'<p>%s</p>',
 					sprintf(
-						/* translators: %s: selected language file code. */
+						/* translators: %1$s: selected language file code. */
 						esc_html__( 'The "Language File" option is set to %1$s, but the plugin does not ship term files for it. The plugin will rely only on your own defined orphans.', 'sierotki' ),
 						'<code>' . esc_html( $language ) . '</code>'
 					)

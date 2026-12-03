@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: Plugins - Orphans - Stable (latest release)\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-03T08:36:21+00:00\n"
-"PO-Revision-Date: 2026-12-03 09:39+0100\n"
+"PO-Revision-Date: 2026-12-03 09:48+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "Language: pl\n"
@@ -446,11 +446,11 @@ msgstr "Wykluczone klasy CSS"
 msgid "The Orphans plugin is not handling this site language"
 msgstr "Wtyczka Sierotki nie obsługuje języka tej witryny"
 
-#. translators: %s: current site locale code.
+#. translators: %1$s: current site locale code.
 #: includes/iworks/orphans/class-iworks-orphans-site-health.php:260
-#, fuzzy, php-format
+#, php-format
 msgid "Your site locale is %1$s, but the plugin only applies Polish and Czech rules unless the \"Ignore Language\" option is enabled. Right now the plugin is active but does not change anything on your site."
-msgstr "Język witryny to %1$s, ale wtyczka stosuje reguły polskie i czeskie tylko wtedy, gdy opcja \"Ignoruj język\" jest włączona. Obecnie wtyczka jest aktywna, ale nie zmienia niczego w witrynie."
+msgstr "Język witryny to %1$s, ale wtyczka stosuje reguły polskie i czeskie tylko wtedy, gdy opcja „Ignoruj język” jest włączona. Obecnie wtyczka jest włączona, ale nie zmienia niczego w witrynie."
 
 #: includes/iworks/orphans/class-iworks-orphans-site-health.php:267
 #: includes/iworks/orphans/class-iworks-orphans-site-health.php:311
@@ -461,11 +461,11 @@ msgstr "Otwórz ustawienia Sierotek"
 msgid "The Orphans plugin has no rules for the selected language file"
 msgstr "Wtyczka Sierotki nie ma reguł dla wybranego pliku językowego"
 
-#. translators: %s: selected language file code.
+#. translators: %1$s: selected language file code.
 #: includes/iworks/orphans/class-iworks-orphans-site-health.php:304
-#, fuzzy, php-format
+#, php-format
 msgid "The \"Language File\" option is set to %1$s, but the plugin does not ship term files for it. The plugin will rely only on your own defined orphans."
-msgstr "Opcja \"Plik językowy\" jest ustawiona na %1$s, ale wtyczka nie zawiera plików terminów dla niej. Wtyczka będzie opierać się wyłącznie na własnych definicjach sierotek."
+msgstr "Opcja „Plik językowy” jest ustawiona na %1$s, ale wtyczka nie zawiera plików wyrazów. Wtyczka będzie opierać się wyłącznie na własnych definicjach sierotek."
 
 #: includes/iworks/orphans/class-iworks-orphans-site-health.php:316
 msgid "The Orphans plugin is handling this site language"
