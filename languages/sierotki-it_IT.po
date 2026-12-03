@@ -20,7 +20,7 @@ msgstr "Konfigurace sirotků"
 #. Plugin Name of the plugin
 #: sierotki.php
 #: etc/options.php:78
-#: includes/iworks/class-iworks-orphan.php:1470
+#: includes/iworks/class-iworks-orphan.php:1476
 #: includes/iworks/orphans/class-iworks-orphans-site-health.php:91
 #: includes/iworks/orphans/class-iworks-orphans-site-health.php:253
 #: includes/iworks/orphans/class-iworks-orphans-site-health.php:297
