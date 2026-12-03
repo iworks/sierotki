@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-26T12:51:39+00:00\n"
+"POT-Creation-Date: 2026-12-03T07:37:36+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sierotki\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: sierotki.php
 #: etc/options.php:77
-#: includes/iworks/class-iworks-orphan.php:1321
+#: includes/iworks/class-iworks-orphan.php:1425
 msgid "Orphans"
 msgstr ""
 
@@ -259,79 +259,87 @@ msgstr ""
 msgid "Use a comma to separate custom fields name (meta fields)."
 msgstr ""
 
-#: etc/options.php:355
+#: etc/options.php:360
+msgid "Excluded CSS Classes"
+msgstr ""
+
+#: etc/options.php:362
+msgid "Use a comma to separate CSS class names. Elements carrying one of these classes (and their descendants) are not replaced. The class \"skip-orphans-check\" always works, even when this field is empty."
+msgstr ""
+
+#: etc/options.php:370
 msgid "Export/Import"
 msgstr ""
 
-#: etc/options.php:360
+#: etc/options.php:375
 msgid "Export"
 msgstr ""
 
-#: etc/options.php:365
+#: etc/options.php:380
 msgid "Add extra information"
 msgstr ""
 
-#: etc/options.php:367
+#: etc/options.php:382
 msgid "Add site configuration data like language, url. Nothing sensitive."
 msgstr ""
 
-#: etc/options.php:374
+#: etc/options.php:389
 msgid "Export JSON"
 msgstr ""
 
-#: etc/options.php:380
+#: etc/options.php:395
 msgid "Import"
 msgstr ""
 
-#: etc/options.php:392
-#: etc/options.php:495
+#: etc/options.php:407
+#: etc/options.php:510
 msgid "We are waiting for your message"
 msgstr ""
 
-#: etc/options.php:398
+#: etc/options.php:413
 msgid "I love what I do!"
 msgstr ""
 
-#: etc/options.php:416
+#: etc/options.php:431
 msgid "Integrations"
 msgstr ""
 
-#: etc/options.php:454
+#: etc/options.php:469
 msgid "Below are some links to help spread this plugin to other users"
 msgstr ""
 
-#: etc/options.php:456
+#: etc/options.php:471
 msgctxt "link to add new review page on WordPress.org"
 msgid "https://wordpress.org/support/plugin/sierotki/reviews/#new-post"
 msgstr ""
 
-#: etc/options.php:456
+#: etc/options.php:471
 msgid "Give it a five stars on WordPress.org"
 msgstr ""
 
-#: etc/options.php:457
+#: etc/options.php:472
 msgctxt "plugin home page on WordPress.org"
 msgid "https://wordpress.org/plugins/sierotki/"
 msgstr ""
 
-#: etc/options.php:457
+#: etc/options.php:472
 msgid "Link to it so others can easily find it"
 msgstr ""
 
-#: etc/options.php:497
+#: etc/options.php:512
 msgctxt "link to support forum on WordPress.org"
 msgid "https://wordpress.org/support/plugin/sierotki/"
 msgstr ""
 
-#: etc/options.php:497
+#: etc/options.php:512
 msgid "WordPress Help Forum"
 msgstr ""
 
-#: etc/options.php:518
+#: etc/options.php:533
 msgid "Import JSON"
 msgstr ""
 
-#: includes/iworks/class-iworks-orphan.php:787
+#: includes/iworks/class-iworks-orphan.php:891
 msgid "Settings"
 msgstr ""
 

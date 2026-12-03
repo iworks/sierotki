@@ -36,33 +36,33 @@ Sources contain literal placeholders (`PLUGIN_VERSION`, `PLUGIN_TILL_YEAR`,
 
 ## Loading flow
 
-1. WordPress loads `sierotki.php` (textdomain `sierotki`):   - defines `IWORKS_ORPHANS_VERSION` (`'PLUGIN_VERSION'`),
-     `IWORKS_ORPHANS_PLUGIN_DIR`, `IWORKS_ORPHANS_PLUGIN_URL`;
-   - requires `etc/options.php`
-     (only if `HDOM_TYPE_ELEMENT` is not defined), the core class,
-     and the vendored `iworks_rate` / `iworks_options` (class_exists guarded);
-   - instantiates `iworks_orphan`, registers activation/deactivation hooks
-     (they toggle `autoload` yes/no for the `iworks_orphan_*` options).
+1. WordPress loads `sierotki.php` (textdomain `sierotki`): - defines `IWORKS_ORPHANS_VERSION` (`'PLUGIN_VERSION'`),
+   `IWORKS_ORPHANS_PLUGIN_DIR`, `IWORKS_ORPHANS_PLUGIN_URL`;
+    - requires `etc/options.php`
+      (only if `HDOM_TYPE_ELEMENT` is not defined), the core class,
+      and the vendored `iworks_rate` / `iworks_options` (class_exists guarded);
+    - instantiates `iworks_orphan`, registers activation/deactivation hooks
+      (they toggle `autoload` yes/no for the `iworks_orphan_*` options).
 2. `iworks_orphan::__construct()`:
-   - hooks `init` → `init()` (front-end filters) and `init` (late) → rate
-     registration; `admin_init`; options-page cache clearing; import/export
-     JSON handlers on `plugins_loaded`;
-   - adds the `orphan_replace` filter (apply to any string) and
-     `orphan_get_terms`;
-   - conditionally loads `includes/iworks/orphans/class-iworks-orphans-github.php`
-     (GitHub self-updater) only if the file exists — **excluded from wp.org ZIP**.
+    - hooks `init` → `init()` (front-end filters) and `init` (late) → rate
+      registration; `admin_init`; options-page cache clearing; import/export
+      JSON handlers on `plugins_loaded`;
+    - adds the `orphan_replace` filter (apply to any string) and
+      `orphan_get_terms`;
+    - conditionally loads `includes/iworks/orphans/class-iworks-orphans-github.php`
+      (GitHub self-updater) only if the file exists — **excluded from wp.org ZIP**.
 3. `init()` (front-end only; returns early in admin):
-   - `load_integrations()` — conditionally instantiates integration classes
-     (Bricks via `BRICKS_VERSION`, ACF / Secure Custom Fields via
-     `is_plugin_active()`);
-   - registers `gettext` replacement if the `gettext` option is on;
-   - hooks content filters per the `orphan_allowed_filters` map, only for
-     options set to `1` (the_title, the_excerpt, the_content, comment_text,
-     widget_title, widget_text, term_description, author description,
-     widget_block_content); WooCommerce `woocommerce_short_description`
-     follows `the_excerpt`;
-   - hooks builder filters: `vc_shortcode_output`, `gdlr_core_escape_content`,
-     `mfn_builder_items_show`, `et_pb_module_content`.
+    - `load_integrations()` — conditionally instantiates integration classes
+      (Bricks via `BRICKS_VERSION`, ACF / Secure Custom Fields via
+      `is_plugin_active()`);
+    - registers `gettext` replacement if the `gettext` option is on;
+    - hooks content filters per the `orphan_allowed_filters` map, only for
+      options set to `1` (the_title, the_excerpt, the_content, comment_text,
+      widget_title, widget_text, term_description, author description,
+      widget_block_content); WooCommerce `woocommerce_short_description`
+      follows `the_excerpt`;
+    - hooks builder filters: `vc_shortcode_output`, `gdlr_core_escape_content`,
+      `mfn_builder_items_show`, `et_pb_module_content`.
 
 ## Replacement engine (core class)
 
@@ -108,6 +108,7 @@ Sources contain literal placeholders (`PLUGIN_VERSION`, `PLUGIN_TILL_YEAR`,
   plus import/export and rate metaboxes.
 - Option names get the `iworks_orphan_` prefix
   (`get_orphan_options()` in `sierotki.php`).
+
 ## Integrations (includes/iworks/integrations/)
 
 - `class-iworks-orphans-integration.php` — abstract base `iWorks_Orphans_Integration`
@@ -162,12 +163,15 @@ Sources contain literal placeholders (`PLUGIN_VERSION`, `PLUGIN_TILL_YEAR`,
   (`iworks_orphan`, `iWorks_Orphans_Integration_*` style for integrations).
 - Hooks and options: `orphan_*` (public API) or `iworks_orphan_*` (internal).
 - Public filters: since 3.4.5 all use the namespaced `iworks/orphans/…`
-  schema with legacy names kept as deprecated (3.6.0) fallbacks:
+  schema with legacy names kept as deprecated (3.7.0) fallbacks:
   `iworks/orphans/capability` (was `iworks_orphans_capability`),
   `iworks/orphans/terms` (was `iworks_orphan_terms` / `iworks_orphan_therms`),
   `iworks/orphans/own-terms-file` / `-filename` (was `iworks_orphan_own_terms_file` / `_filename`),
   `iworks/orphans/terms-files` (was `iworks_orphan_terms_files_array`),
   `iworks/orphans/protected-tags` (was `iworks_orphan_protected_tags`),
+  `iworks/orphans/skip-classes` (new in 3.6.0, no legacy name; default list
+  contains `skip-orphans-check`; elements carrying a listed class and all
+  descendants are excluded via a tag-name skip stack in the walker),
   `iworks/orphans/apply-to-all-languages` (was `iworks_orphan_apply_to_all_languages`),
   `iworks/orphans/get-post-types-args` (was `iworks_orphan_get_post_types_args`),
   `iworks/orphans/export/plugins|theme` (was `iworks_orphans_export_plugins|_theme`),

@@ -21,6 +21,7 @@ An *orphan* in typography is a short word (often a single character) left isolat
 = Key Features =
 - **Automatic Orphan Fixing:** Scans your content and replaces spaces after short words (orphans) with non-breaking spaces, preventing them from being separated by line breaks.
 - **Customizable:** Easily modify which words are treated as orphans using filters, or provide your own list of orphan terms.
+- **Class-Based Exclusion:** Add the `skip-orphans-check` CSS class (or your own via a filter) to any element to leave its content untouched.
 - **Non-Destructive:** The plugin does not alter your original content in the database; changes are applied only when content is displayed.
 - **Builder and Plugin Integration:** Seamless compatibility with popular page builders like Bricks, Divi, Muffin (beTheme), WPBakery, and Advanced Custom Fields.
 - **Flexible Usage:** Apply orphan fixes to custom fields or any string using provided filters.
@@ -84,6 +85,10 @@ Plugin works when viewing the content and does not modify your content.
 
 Apply the `orphan_replace` filter to the field value — see the developer documentation ([README.md](https://github.com/iworks/sierotki#using-the-plugin-in-code)) for examples.
 
+= How to exclude a specific element from replacement? =
+
+Add the CSS class `skip-orphans-check` to the element (in a block, builder, or template) — the plugin will not replace spaces inside it or its descendants. More class names can be set in the "Excluded CSS Classes" field on the settings page (Appearance → Orphans), or with the `iworks/orphans/skip-classes` filter — see the developer documentation ([README.md](https://github.com/iworks/sierotki#using-the-plugin-in-code)).
+
 = I have a problem with the plugin, or I want to suggest a feature. Where can I do this? =
 
 You can do it on [Support Threads](https://wordpress.org/support/plugin/sierotki/#new-topic-0), but please add your ticket to [Github Issues](https://github.com/iworks/sierotki/issues).
@@ -99,10 +104,12 @@ You can do it on [Support Threads](https://wordpress.org/support/plugin/sierotki
 
 Older changelog entries (3.2.x and below) live in [CHANGELOG.md](https://github.com/iworks/sierotki/blob/master/CHANGELOG.md).
 
-= 3.5.2 - PLUGIN_RELEASE_DATE =
+= 3.6.0 - PLUGIN_RELEASE_DATE =
 * Fixed the protected-tags depth tracker for rawtext elements - adding a rawtext tag (`textarea`, `title`, `xmp`, `noembed`, `noframes`, `plaintext`) to the `iworks/orphans/protected-tags` filter left the tag depth stuck, silently disabling orphan replacement for the rest of the document. Rawtext elements are now excluded from depth tracking, as the HTML API parses them as a single atomic token.
 * The settings-export file is now prefixed with `sierotki-`, and the lowercased site name plus a short site-identifier hash in the filename are fully sanitized.
 * Hardened the GitHub update check by switching to `wp_safe_remote_get()`.
+* New `iworks/orphans/skip-classes` filter (issue #18) - elements carrying one of the listed CSS classes (and their descendants) are excluded from replacement. The class `skip-orphans-check` works out of the box, so you can exclude any block or builder element without code. Additional class names can also be set in the "Excluded CSS Classes" field on the settings page.
+* Updated the bundled iWorks libraries: rate module 2.3.3 (security improvements, anniversary message no longer shows too early) and options module (cleanup).
 
 = 3.5.1 - 2026-11-12 =
 * Fixed broken Divi parent modules with child shortcodes - content containing raw shortcode syntax is now skipped entirely, because the HTML parser re-encoded its quotes into `&quot;` entities, which broke attributes downstream (titles cut to the first word, image URLs wrapped in quotes, "An error occurred" in the Visual Builder). Child modules are still processed when their rendered content passes through later filters.

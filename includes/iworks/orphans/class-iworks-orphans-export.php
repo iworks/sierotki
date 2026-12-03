@@ -174,7 +174,7 @@ jQuery(document).ready(function($) {
 	 *
 	 * @since 3.4.5
 	 *
-	 * @param string $old   Legacy filter name (deprecated since 3.6.0).
+	 * @param string $old   Legacy filter name (deprecated since 3.7.0).
 	 * @param string $new   New filter name (iworks/orphans/... schema).
 	 * @param mixed  $value Filtered value.
 	 * @param mixed  ...$args Additional filter arguments.
@@ -186,7 +186,7 @@ jQuery(document).ready(function($) {
 			$value = apply_filters_deprecated(
 				$old,
 				array_merge( array( $value ), $args ),
-				'3.6.0',
+				'3.7.0',
 				$new
 			);
 		}

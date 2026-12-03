@@ -75,6 +75,18 @@ class iworks_orphan {
 	);
 
 	/**
+	 * CSS class names that disable replacement inside matching elements
+	 * (including descendants). Configured through the
+	 * `iworks/orphans/skip-classes` filter. Ships with one default class
+	 * so users can exclude elements without writing code.
+	 *
+	 * @since 3.6.0
+	 */
+	private $skip_classes = array(
+		'skip-orphans-check',
+	);
+
+	/**
 	 * HTML rawtext/escapable-rawtext elements: the HTML API parses them
 	 * as a single atomic token (contents included, no closer token), so
 	 * they must never take part in depth tracking. Keeps working when a
@@ -293,6 +305,48 @@ class iworks_orphan {
 	}
 
 	/**
+	 * Returns the sanitized list of skip classes.
+	 *
+	 * Normalizes to lowercase strings and drops garbage so a malformed
+	 * filter return can only ever shrink the skip list, never corrupt
+	 * the replacement.
+	 *
+	 * @since 3.6.0
+	 *
+	 * @return array Lowercase CSS class names.
+	 */
+	private function get_skip_classes() {
+		$classes = array();
+		/**
+		 * Setting from the "Excluded CSS Classes" configuration field
+		 * (comma separated), added in 3.6.0.
+		 */
+		$setting = $this->settings['skip_classes'] ?? '';
+		if ( is_string( $setting ) && '' !== $setting ) {
+			$classes = array_merge( $classes, explode( ',', $setting ) );
+		}
+		/**
+		 * Classes from the `iworks/orphans/skip-classes` filter,
+		 * including the built-in default `skip-orphans-check`.
+		 */
+		if ( is_array( $this->skip_classes ) ) {
+			$classes = array_merge( $classes, $this->skip_classes );
+		}
+		$normalized = array();
+		foreach ( $classes as $class_name ) {
+			if ( ! is_string( $class_name ) ) {
+				continue;
+			}
+			$class_name = strtolower( trim( $class_name ) );
+			if ( '' === $class_name || preg_match( '/[\s"\'<>\/]/', $class_name ) ) {
+				continue;
+			}
+			$normalized[] = $class_name;
+		}
+		return array_values( array_unique( $normalized ) );
+	}
+
+	/**
 	 * Replacement wrapper function for two params filters
 	 *
 	 * Replacement wrapper function for two params filters allow to check menu
@@ -478,14 +532,41 @@ class iworks_orphan {
 		}
 		/**
 		 * parse; rewrite text nodes only, skipping anything inside the
-		 * protected tags
+		 * protected tags or inside elements carrying a skip class
+		 *
+		 * @since 3.6.0 - also skips elements matching the
+		 * `iworks/orphans/skip-classes` filter (issue #18)
 		 */
 		$processor = new WP_HTML_Tag_Processor( $content );
 		$depth     = 0;
+		/**
+		 * Stack of open elements whose class matched the skip list.
+		 * Stores the tag names of skipped openers so the matching
+		 * closer can pop the right entry.
+		 *
+		 * @since 3.6.0
+		 */
+		$skip_stack = array();
+		/**
+		 * Load skip classes once per call.
+		 *
+		 * @since 3.6.0
+		 */
+		$skip_classes = $this->get_skip_classes();
 		while ( $processor->next_token() ) {
 			$tag = $processor->get_tag();
 			if ( null !== $tag ) {
 				$tag = strtolower( $tag );
+				if ( ! empty( $skip_classes ) && ! $processor->is_tag_closer() ) {
+					foreach ( $processor->class_list() as $class_name ) {
+						if ( in_array( strtolower( $class_name ), $skip_classes, true ) ) {
+							$skip_stack[] = $tag;
+							break;
+						}
+					}
+				} elseif ( ! empty( $skip_classes ) && $processor->is_tag_closer() && ! empty( $skip_stack ) && end( $skip_stack ) === $tag ) {
+					array_pop( $skip_stack );
+				}
 				if ( in_array( $tag, $this->protected_tags, true ) ) {
 					if ( in_array( $tag, $this->rawtext_tags, true ) ) {
 						/**
@@ -508,7 +589,7 @@ class iworks_orphan {
 				}
 				continue;
 			}
-			if ( $depth > 0 ) {
+			if ( $depth > 0 || ! empty( $skip_stack ) ) {
 				continue;
 			}
 			if ( '#text' !== $processor->get_token_name() ) {
@@ -686,6 +767,29 @@ class iworks_orphan {
 			'iworks_orphan_protected_tags',
 			'iworks/orphans/protected-tags',
 			$this->protected_tags
+		);
+		/**
+		 * Filter CSS classes that disable replacement.
+		 *
+		 * Allows excluding specific elements (by their `class`
+		 * attribute) from orphan replacement. Every element carrying
+		 * one of the returned class names - and all of its
+		 * descendants - keeps its original spacing.
+		 *
+		 * @since 3.6.0
+		 *
+		 * @param array $args {
+		 *      Array of CSS class names, case-insensitive.
+		 *
+		 *      @type string CSS class name.
+		 * }
+		 *
+		 * @link https://github.com/iworks/sierotki/issues/18
+		 */
+		$this->skip_classes = $this->apply_legacy_filter(
+			'',
+			'iworks/orphans/skip-classes',
+			$this->skip_classes
 		);
 		/**
 		 * Integrations: Muffin builder
@@ -1249,7 +1353,7 @@ class iworks_orphan {
 	 *
 	 * @since 3.4.5
 	 *
-	 * @param string|array $old  Legacy filter name(s), deprecated since 3.6.0.
+	 * @param string|array $old  Legacy filter name(s), deprecated since 3.7.0.
 	 * @param string       $new  New filter name (iworks/orphans/... schema).
 	 * @param mixed        $value Filtered value.
 	 * @param mixed        ...$args Additional filter arguments.
@@ -1262,7 +1366,7 @@ class iworks_orphan {
 				$value = apply_filters_deprecated(
 					$legacy,
 					array_merge( array( $value ), $args ),
-					'3.6.0',
+					'3.7.0',
 					$new
 				);
 			}
@@ -1283,7 +1387,7 @@ class iworks_orphan {
 	private function is_user_allowed() {
 		$capability = apply_filters( 'iworks/orphans/capability', 'manage_options' );
 		/**
-		 * Legacy filter, renamed in 3.4.5 - deprecated since 3.6.0.
+		 * Legacy filter, renamed in 3.4.5 - deprecated since 3.7.0.
 		 * Applied only when in use, to avoid deprecation notice spam.
 		 *
 		 * @since 3.4.5
@@ -1292,7 +1396,7 @@ class iworks_orphan {
 			$capability = apply_filters_deprecated(
 				'iworks_orphans_capability',
 				array( $capability ),
-				'3.6.0',
+				'3.7.0',
 				'iworks/orphans/capability'
 			);
 		}

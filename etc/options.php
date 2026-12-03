@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * @since 3.4.5
  *
- * @param string $old   Legacy filter name (deprecated since 3.6.0).
+ * @param string $old   Legacy filter name (deprecated since 3.7.0).
  * @param string $new   New filter name (iworks/orphans/... schema).
  * @param mixed  $value Filtered value.
  * @param mixed  ...$args Additional filter arguments.
@@ -29,7 +29,7 @@ function iworks_orphans_apply_legacy_filter( $old, $new, $value, ...$args ) {
 		$value = apply_filters_deprecated(
 			$old,
 			array_merge( array( $value ), $args ),
-			'3.6.0',
+			'3.7.0',
 			$new
 		);
 	}
@@ -349,6 +349,21 @@ function orphans_indicator_options() {
 				'sanitize_callback' => 'esc_html',
 				'classes'           => array( 'large-text' ),
 				'rows'              => 10,
+			),
+			/**
+			 * Class-based exclusion (issue #18).
+			 *
+			 * @since 3.6.0
+			 */
+			array(
+				'name'              => 'skip_classes',
+				'th'                => __( 'Excluded CSS Classes', 'sierotki' ),
+				'type'              => 'textarea',
+				'description'       => __( 'Use a comma to separate CSS class names. Elements carrying one of these classes (and their descendants) are not replaced. The class "skip-orphans-check" always works, even when this field is empty.', 'sierotki' ),
+				'sanitize_callback' => 'esc_html',
+				'classes'           => array( 'large-text' ),
+				'rows'              => 4,
+				'since'             => '3.6.0',
 			),
 			array(
 				'type'  => 'heading',
