@@ -208,6 +208,14 @@ composer install    # once — installs phpunit into vendor/
 bun run test        # full suite, --testdox output
 ```
 
+The HTML API classes are loaded from a WordPress core checkout found
+relative to the plugin directory. Set the `ORPHANS_TEST_WP_PATH`
+environment variable to point at another checkout (or its extracted
+`wp-includes`); without either, entity-decoding tests cannot run.
+
+CI runs the suite on every push to `master` and every pull request
+(PHP 8.0–8.5 matrix, see `.github/workflows/tests.yml`).
+
 To run a single group:
 
 ```bash

@@ -71,6 +71,8 @@ Git: the default branch is `master` (not `main`).
 `bun run test` (PHPUnit `--testdox`, `tests/php/`, tests grouped into
 one class per group in `tests/php/tests/`, shared base
 `OrphanTestCase.php`, binary from `vendor/bin` — run
-`composer install` first) ·
+`composer install` first; the HTML API is loaded from the sibling
+WordPress checkout, override with `ORPHANS_TEST_WP_PATH` — CI runs the
+same suite via `.github/workflows/tests.yml`) ·
 `bun run plugin-check` (PHPUnit + Plugin Check on the wporg release).
 Requires PHP ≥ 8.0, WordPress ≥ 6.0.

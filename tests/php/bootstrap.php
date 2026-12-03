@@ -345,7 +345,10 @@ class OrphanFakeOptions {
 // HTML API classes straight from the local WordPress checkout. The path is
 // resolved from IWORKS_ORPHANS_PLUGIN_DIR (wp-content/plugins/dev-sierotki)
 // up to the WordPress root; skipped when the layout differs.
-$wp_includes = dirname( IWORKS_ORPHANS_PLUGIN_DIR, 3 ) . '/wp-includes';
+$wp_includes = getenv( 'ORPHANS_TEST_WP_PATH' );
+if ( false === $wp_includes || '' === $wp_includes || ! is_dir( $wp_includes ) ) {
+	$wp_includes = dirname( IWORKS_ORPHANS_PLUGIN_DIR, 3 ) . '/wp-includes';
+}
 if ( ! class_exists( 'WP_HTML_Tag_Processor' ) && is_dir( $wp_includes ) ) {
 	require $wp_includes . '/class-wp-token-map.php';
 	// The HTML API decoder reads the named character reference map from
