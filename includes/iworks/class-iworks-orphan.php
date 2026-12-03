@@ -197,6 +197,16 @@ class iworks_orphan {
 			include_once $filename;
 			new iworks_orphans_github();
 		}
+		/**
+		 * load Site Health class
+		 *
+		 * @since 3.6.0
+		 */
+		$filename = __DIR__ . '/orphans/class-iworks-orphans-site-health.php';
+		if ( is_file( $filename ) ) {
+			include_once $filename;
+			new iworks_sierotki_site_health( $this );
+		}
 	}
 
 	/**
@@ -315,7 +325,7 @@ class iworks_orphan {
 	 *
 	 * @return array Lowercase CSS class names.
 	 */
-	private function get_skip_classes() {
+	public function get_skip_classes() {
 		$classes = array();
 		/**
 		 * Setting from the "Excluded CSS Classes" configuration field
@@ -612,6 +622,9 @@ class iworks_orphan {
 	}
 
 	/**
+
+
+	/**
 	 * Initialize, but not for admin
 	 */
 	public function init() {
@@ -875,6 +888,43 @@ class iworks_orphan {
 	 */
 	public function is_on( $key ) {
 		return isset( $this->settings[ $key ] ) && 1 === intval( $this->settings[ $key ] );
+	}
+
+	/**
+	 * Returns the options object, initializing it when needed.
+	 *
+	 * @since 3.6.0
+	 *
+	 * @return iworks_options Options object.
+	 */
+	public function get_options() {
+		$this->check_option_object();
+		return $this->options;
+	}
+
+	/**
+	 * Returns the current settings array.
+	 *
+	 * @since 3.6.0
+	 *
+	 * @return array Settings.
+	 */
+	public function get_settings() {
+		return $this->settings;
+	}
+
+	/**
+	 * Loads all settings from the options object into the engine.
+	 *
+	 * The replacement engine normally populates settings during `init()`,
+	 * which bails early in the admin area — Site Health needs them loaded
+	 * on demand.
+	 *
+	 * @since 3.6.0
+	 */
+	public function load_settings() {
+		$this->check_option_object();
+		$this->settings = $this->options->get_all_options();
 	}
 
 	/**
@@ -1359,7 +1409,7 @@ class iworks_orphan {
 	 * @param mixed        ...$args Additional filter arguments.
 	 * @return mixed Filtered value.
 	 */
-	private function apply_legacy_filter( $old, $new, $value, ...$args ) {
+	public function apply_legacy_filter( $old, $new, $value, ...$args ) {
 		$value = apply_filters( $new, $value, ...$args );
 		foreach ( ( array ) $old as $legacy ) {
 			if ( has_filter( $legacy ) ) {

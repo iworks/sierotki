@@ -66,7 +66,7 @@ Git: the default branch is `master` (not `main`).
 `bun run dev` (watcher) ·
 `bun run build` (both ZIPs: github + wporg; runs PHPUnit first) ·
 `bun run build:wporg` (wp.org ZIP) · `bun run build:github`
-(GitHub ZIP + .mo) · `bun run make-pot`
+(GitHub ZIP + .mo) · `bun run i18n`
 (translations) · `bun run update-libs` (git pull in iWorks submodules) ·
 `bun run test` (PHPUnit `--testdox`, `tests/php/`, tests grouped into
 one class per group in `tests/php/tests/`, shared base

@@ -7,7 +7,7 @@
  *   build         — both flavors: build:github + build:wporg (+ Plugin Check)
  *   build:wporg   — production build → release/wporg/{name}.zip
  *   build:github  — production build + .mo → release/github/{name}.zip
- *   make-pot      — translations only (.pot + .po update)
+ *   i18n          — translations only (.pot + .po update)
  *   test          — PHPUnit (tests/php/phpunit.xml)
  *
  * This plugin ships no CSS/JS of its own, so there are no asset pipelines.
@@ -204,7 +204,7 @@ const modes = {
   },
   "build:wporg": () => build("wporg"),
   "build:github": () => build("github"),
-  "make-pot": () => executionTime("make-pot", () => makePot(false)),
+  i18n: () => executionTime("i18n", () => makePot(false)),
   test: () => test(),
   "plugin-check": async () => {
     await test();

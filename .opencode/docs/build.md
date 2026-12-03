@@ -22,7 +22,7 @@
 
 | File                | Role                                                                                          |
 | ------------------- | --------------------------------------------------------------------------------------------- |
-| `index.js`          | Modes: `dev` (default) / `build` / `build:wporg` / `build:github` / `make-pot` / `test` |
+| `index.js`          | Modes: `dev` (default) / `build` / `build:wporg` / `build:github` / `i18n` / `test` |
 | `config.mjs`        | Paths, names (from `package.json`), placeholder patterns (incl. CHANGELOG.md relative-link → full-URL rewriting), release copy rules per flavor. `CHANGELOG.md` (and other dev files) are excluded from both ZIPs |
 | `pipelines.mjs`     | Prettier pass + clean (no asset pipelines — no CSS/JS in this plugin)                          |
 | `tools.mjs`         | In-process APIs (prettier, atomic writes, glob helpers)                                        |
@@ -42,7 +42,7 @@ All names derive from `package.json` (`name`, `title`, `version`, `homepage`,
 | `bun run build`        | Both flavors back-to-back: github + wporg, then Plugin Check on the wporg release            |
 | `bun run build:wporg`  | Production → `release/wporg/{name}.zip`                                                       |
 | `bun run build:github` | Production + `.mo` → `release/github/{name}.zip`                                              |
-| `bun run make-pot`     | Translations only (`.pot` + `.po` update)                                                     |
+| `bun run i18n`         | Translations only (`.pot` + `.po` update)                                                     |
 | `bun run test`         | PHPUnit (no `tests/` dir in this repo — will fail gracefully)                                 |
 | `bun run update-libs`  | `git pull` inside the iWorks submodules (`includes/iworks/{options,rate}`) — manual task      |
 
@@ -115,7 +115,7 @@ The version lives **only** in `package.json`.
   expected; anything else is not.
 - The i18n step **updates the tracked `.po` files in place** — a build diff
   touching `languages/*.po` (timestamps/headers) is normal.
-- `bun run make-pot` needs network on the first run (`wp-cli.phar` download);
+- `bun run i18n` needs network on the first run (`wp-cli.phar` download);
   `postinstall` retries it on every `bun install`.
 - Copy rules: negations must precede the catch-all `**/*` include — reordering
   silently leaks sources into the ZIPs.

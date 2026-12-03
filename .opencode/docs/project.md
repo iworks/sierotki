@@ -50,7 +50,10 @@ Sources contain literal placeholders (`PLUGIN_VERSION`, `PLUGIN_TILL_YEAR`,
     - adds the `orphan_replace` filter (apply to any string) and
       `orphan_get_terms`;
     - conditionally loads `includes/iworks/orphans/class-iworks-orphans-github.php`
-      (GitHub self-updater) only if the file exists — **excluded from wp.org ZIP**.
+      (GitHub self-updater) only if the file exists — **excluded from wp.org ZIP**;
+    - conditionally loads `includes/iworks/orphans/class-iworks-orphans-site-health.php`
+      (since 3.6.0) and instantiates `iworks_sierotki_site_health( $this )` —
+      Site Health status test + "Info" section (below).
 3. `init()` (front-end only; returns early in admin):
     - `load_integrations()` — conditionally instantiates integration classes
       (Bricks via `BRICKS_VERSION`, ACF / Secure Custom Fields via
@@ -73,6 +76,10 @@ Sources contain literal placeholders (`PLUGIN_VERSION`, `PLUGIN_TILL_YEAR`,
   then `unconditional_replacement()`.
 - `replace_two( $content, $object_id )` — wrapper for 2-arg filters
   (`the_title`); handles the menu-title option.
+- Public accessors added for Site Health integration (since 3.6.0):
+  `get_settings()`, `load_settings()`, `get_options()`,
+  `apply_legacy_filter()` (made public), `get_skip_classes()` (made
+  public).
 - `unconditional_replacement()` — plain strings go straight to
   `string_replacement()`; HTML is parsed with the core
   `WP_HTML_Tag_Processor` and **only text nodes are rewritten** — markup and
@@ -119,6 +126,18 @@ Sources contain literal placeholders (`PLUGIN_VERSION`, `PLUGIN_TILL_YEAR`,
   (`acf_{type}`), add their own options via `orphans/etc/config/integrations`.
   Two separate classes because ACF and SCF conflict on filter registration.
 - `bricks.php` — Bricks builder rendering filter.
+- `class-iworks-orphans-site-health.php` — `iworks_sierotki_site_health`,
+  receives the engine instance in the constructor (since 3.6.0):
+    - `site_status_tests` filter → `orphans-language` direct test
+      (`site_health_language_test()`) warning when the locale gate makes the
+      plugin inactive;
+    - `debug_information` filter → "Orphans" section on the Info tab
+      (`register_site_health_info()` / `get_fields()`) exposing locale,
+      gate state, language file, resolved term file, loaded term count,
+      replacement targets and excluded CSS classes.
+      Uses only public engine API: `get_settings()`, `load_settings()`,
+      `get_options()`, `is_on()`, `apply_legacy_filter()` (now public),
+      `get_terms()`, `get_skip_classes()` (now public).
 - Directly wired builder filters live in the core class (WPBakery,
   GoodLayers, Muffin/beTheme, Divi) — older integrations, not classes.
 
@@ -143,7 +162,7 @@ Sources contain literal placeholders (`PLUGIN_VERSION`, `PLUGIN_TILL_YEAR`,
 ## Translations (i18n)
 
 - Textdomain `sierotki`; `languages/sierotki.pot` + per-locale `.po`/`.mo`.
-- `bun run make-pot` runs wp-cli `i18n make-pot` (creates/updates the
+- `bun run i18n` runs wp-cli `i18n make-pot` (creates/updates the
   `.pot`) and `i18n update-po` for every existing `.po` file; `make-mo`
   compiles `.mo` only in `bun run build:github`. Optional gettext replacement (option `gettext`,
   filter `orphan_replace_gettext`).

@@ -206,6 +206,18 @@ function esc_html( $text ) {
 function esc_attr( $text ) {
 	return htmlspecialchars( $text, ENT_QUOTES, 'UTF-8', false );
 }
+function esc_url( $url ) {
+	return $url;
+}
+function admin_url( $path = '' ) {
+	return 'https://example.org/wp-admin/' . $path;
+}
+function __return_true() {
+	return true;
+}
+function __return_false() {
+	return false;
+}
 function _x( $text, $context, $domain = 'default' ) {
 	return $text;
 }

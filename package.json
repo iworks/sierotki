@@ -42,7 +42,7 @@
         "build": "bun bundler/index.js build",
         "build:wporg": "bun bundler/index.js build:wporg",
         "build:github": "bun bundler/index.js build:github",
-        "make-pot": "bun bundler/index.js make-pot",
+        "i18n": "bun bundler/index.js i18n",
         "test": "bun bundler/index.js test",
         "plugin-check": "bun bundler/index.js plugin-check",
         "update-libs": "bun bundler/index.js update-libs",

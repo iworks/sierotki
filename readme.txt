@@ -25,6 +25,7 @@ An *orphan* in typography is a short word (often a single character) left isolat
 - **Non-Destructive:** The plugin does not alter your original content in the database; changes are applied only when content is displayed.
 - **Builder and Plugin Integration:** Seamless compatibility with popular page builders like Bricks, Divi, Muffin (beTheme), WPBakery, and Advanced Custom Fields.
 - **Flexible Usage:** Apply orphan fixes to custom fields or any string using provided filters.
+- **Site Health Check:** Warns in Site Health when the plugin is active but its language configuration means it does nothing on your site.
 
 = How It Works =
 Once activated, Orphans automatically processes your posts, pages, and other content post types, fixing orphaned words on the fly. You can customize its behavior through the settings panel found under Appearance > Orphans, or extend functionality with WordPress filters for advanced use cases.

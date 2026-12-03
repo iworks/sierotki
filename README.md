@@ -13,6 +13,7 @@ An _orphan_ in typography is a short word (often a single character) left isolat
 - **Non-Destructive:** The plugin does not alter your original content in the database; changes are applied only when content is displayed.
 - **Builder and Plugin Integration:** Seamless compatibility with popular page builders like Bricks, Divi, Muffin (beTheme), WPBakery, and Advanced Custom Fields.
 - **Flexible Usage:** Apply orphan fixes to custom fields or any string using provided filters.
+- **Site Health Check:** Warns in Site Health when the plugin is active but its language configuration means it does nothing on your site.
 
 ## How It Works
 
@@ -55,7 +56,7 @@ The plugin uses two git submodules (`includes/iworks/options`,
 | `bun run build`        | Build **both** release ZIPs (github first, then wporg) + Plugin Check (PCP) on the wporg release |
 | `bun run build:wporg`  | WordPress.org ZIP → `release/wporg/sierotki.zip`                                                 |
 | `bun run build:github` | GitHub ZIP (with `.po`/`.mo`) → `release/github/sierotki.zip`                                    |
-| `bun run make-pot`     | Regenerate `languages/sierotki.pot` and update all `.po` files                                   |
+| `bun run i18n`         | Regenerate `languages/sierotki.pot` and update all `.po` files                                   |
 | `bun run update-libs`  | Update the vendored iWorks libraries (git pull in the submodules)                                |
 | `bun run test`         | Run the PHPUnit test suite (`--testdox` output)                                                  |
 | `bun run plugin-check` | PHPUnit + Plugin Check (PCP) on the wporg release                                                |
