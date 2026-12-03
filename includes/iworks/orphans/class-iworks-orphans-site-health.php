@@ -116,7 +116,7 @@ class iworks_sierotki_site_health {
 		/**
 		 * Locale and language gate state.
 		 */
-		$locale = apply_filters( 'wpml_current_language', get_locale() );
+		$locale = apply_filters( 'wpml_current_language', get_locale() ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own filter, applied to integrate with its language detection.
 		if ( function_exists( 'pll_current_language' ) ) {
 			$locale = pll_current_language( 'slug' );
 		}
@@ -237,7 +237,7 @@ class iworks_sierotki_site_health {
 			'iworks/orphans/apply-to-all-languages',
 			$this->orphan->is_on( 'ignore_language' )
 		);
-		$locale = apply_filters( 'wpml_current_language', get_locale() );
+		$locale = apply_filters( 'wpml_current_language', get_locale() ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own filter, applied to integrate with its language detection.
 		if ( function_exists( 'pll_current_language' ) ) {
 			$locale = pll_current_language( 'slug' );
 		}

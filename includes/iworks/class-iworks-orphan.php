@@ -218,7 +218,7 @@ class iworks_orphan {
 		 *
 		 * @since 2.7.7
 		 */
-		if ( apply_filters( 'orphan_skip_replacement', false ) ) {
+		if ( $this->apply_legacy_filter( 'orphan_skip_replacement', 'iworks/orphans/skip-replacement', false ) ) {
 			return $content;
 		}
 		/**
@@ -290,7 +290,7 @@ class iworks_orphan {
 			/**
 			 * apply other rules only for Polish language
 			 */
-			$locale = apply_filters( 'wpml_current_language', get_locale() );
+			$locale = apply_filters( 'wpml_current_language', get_locale() ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- WPML's own filter, applied to integrate with its language detection.
 			/**
 			 * polylang integration
 			 *
@@ -666,8 +666,9 @@ class iworks_orphan {
 		 *      @type integer priority Filter priority.
 		 *      @type integer accepted_args Filter number of accepted args.
 		 */
-		$allowed_filters = apply_filters(
+		$allowed_filters = $this->apply_legacy_filter(
 			'orphan_allowed_filters',
+			'iworks/orphans/allowed-filters',
 			array(
 				'the_title'                  => array(
 					'priority'      => PHP_INT_MAX,
@@ -1229,7 +1230,7 @@ class iworks_orphan {
 		 * @param string $text
 		 * @param string $domain Translation domain.
 		 */
-		if ( apply_filters( 'orphan_replace_gettext', true, $translation, $text, $domain ) ) {
+		if ( $this->apply_legacy_filter( 'orphan_replace_gettext', 'iworks/orphans/replace-gettext', true, $translation, $text, $domain ) ) {
 			return $this->unconditional_replacement( $translation );
 		}
 		return $translation;
@@ -1257,7 +1258,7 @@ class iworks_orphan {
 		 * @param $post_id (int|string) The post ID where the value is saved.
 		 * @param $field (array) The field array containing all settings.
 		 */
-		if ( apply_filters( 'orphan_replace_acf', true, $value, $post_id, $field ) ) {
+		if ( $this->apply_legacy_filter( 'orphan_replace_acf', 'iworks/orphans/replace-acf', true, $value, $post_id, $field ) ) {
 			return $this->unconditional_replacement( $value );
 		}
 		return $value;
@@ -1362,11 +1363,8 @@ class iworks_orphan {
 		if ( ! $this->is_user_allowed() ) {
 			return;
 		}
-		$nonce_value = filter_input( INPUT_POST, 'nonce' );
-		if ( empty( $nonce_value ) ) {
-			return;
-		}
-		if ( ! wp_verify_nonce( $nonce_value, 'iworks_orphan_export' ) ) {
+		$nonce_value = sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) );
+		if ( empty( $nonce_value ) || ! wp_verify_nonce( $nonce_value, 'iworks_orphan_export' ) ) {
 			return;
 		}
 		$this->load_classes();
@@ -1383,11 +1381,8 @@ class iworks_orphan {
 		if ( ! $this->is_user_allowed() ) {
 			return;
 		}
-		$nonce_value = filter_input( INPUT_POST, 'nonce' );
-		if ( empty( $nonce_value ) ) {
-			return;
-		}
-		if ( ! wp_verify_nonce( $nonce_value, 'iworks_orphan_import' ) ) {
+		$nonce_value = sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) );
+		if ( empty( $nonce_value ) || ! wp_verify_nonce( $nonce_value, 'iworks_orphan_import' ) ) {
 			return;
 		}
 		$this->load_classes();
@@ -1410,7 +1405,7 @@ class iworks_orphan {
 	 * @return mixed Filtered value.
 	 */
 	public function apply_legacy_filter( $old, $new, $value, ...$args ) {
-		$value = apply_filters( $new, $value, ...$args );
+		$value = apply_filters( $new, $value, ...$args ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- $new is always an iworks/orphans/* name passed by call sites.
 		foreach ( ( array ) $old as $legacy ) {
 			if ( has_filter( $legacy ) ) {
 				$value = apply_filters_deprecated(

@@ -2,14 +2,14 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Plugins - Orphans - Stable (latest release)\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03T08:36:21+00:00\n"
-"PO-Revision-Date: 2026-12-03 09:48+0100\n"
 "Last-Translator: \n"
 "Language-Team: \n"
-"Language: pl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-03T08:36:21+00:00\n"
+"PO-Revision-Date: 2026-12-03 09:48+0100\n"
+"Language: pl\n"
 "Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 1 : 2);\n"
 "X-Generator: Poedit 3.9\n"
 
@@ -17,12 +17,12 @@ msgstr ""
 msgid "Secure Custom Fields"
 msgstr "Bezpieczne Własne Pola"
 
-#: etc/options.php:471
+#: etc/options.php:473
 msgctxt "link to add new review page on WordPress.org"
 msgid "https://wordpress.org/support/plugin/sierotki/reviews/#new-post"
 msgstr "https://wordpress.org/support/plugin/sierotki/reviews/#new-post"
 
-#: etc/options.php:249
+#: etc/options.php:251
 msgid "Select the taxonomies where orphaned word substitution should be applied. This affects terms, categories, tags, and other custom taxonomies."
 msgstr "Wybierz taksonomie, w których ma zostać zastosowane zastępowanie reguł . Dotyczy to terminów, kategorii, tagów i innych własnych taksonomii."
 
@@ -34,117 +34,117 @@ msgstr "Coś poszło nie tak!"
 msgid "Configuration has been imported."
 msgstr "Konfiguracja została zaimportowana."
 
-#: etc/options.php:533
+#: etc/options.php:535
 msgid "Import JSON"
 msgstr "Importuj JSON"
 
-#: etc/options.php:395
+#: etc/options.php:397
 msgid "Import"
 msgstr "Import"
 
-#: etc/options.php:389
+#: etc/options.php:391
 msgid "Export JSON"
 msgstr "Eksport JSON"
 
-#: etc/options.php:382
+#: etc/options.php:384
 msgid "Add site configuration data like language, url. Nothing sensitive."
 msgstr "Dodaj dane konfiguracyjne witryny, takie jak język, adres URL. Nic wrażliwego."
 
-#: etc/options.php:380
+#: etc/options.php:382
 msgid "Add extra information"
 msgstr "Dodaj dodatkowe informacje"
 
-#: etc/options.php:375
+#: etc/options.php:377
 msgid "Export"
 msgstr "Eksport"
 
-#: etc/options.php:370
+#: etc/options.php:372
 msgid "Export/Import"
 msgstr "Eksport/Import"
 
-#: etc/options.php:150
+#: etc/options.php:152
 msgid "Pages"
 msgstr "Strony"
 
-#: etc/options.php:149
+#: etc/options.php:151
 msgid "Posts"
 msgstr "Wpisy"
 
-#: etc/options.php:107
+#: etc/options.php:108
 msgid "Select if you want to force the loading of English short words."
 msgstr "Wybierz jeżeli chcesz wymusić ładowanie krótkich angielskich słów."
 
-#: etc/options.php:106
+#: etc/options.php:107
 msgid "English"
 msgstr "Angielski"
 
-#: etc/options.php:348
+#: etc/options.php:350
 msgid "Use a comma to separate custom fields name (meta fields)."
 msgstr "Użyj przecinka, aby oddzielić nazwy własnych pól (meta)."
 
-#: etc/options.php:111
+#: etc/options.php:112
 msgid "Select if you want to rely only on your terms."
 msgstr "Wybierz, czy chcesz używać tylko własnych wartości."
 
-#: etc/options.php:110
+#: etc/options.php:111
 #: includes/iworks/orphans/class-iworks-orphans-site-health.php:169
 msgid "Do not load any files"
 msgstr "Nie ładuj żadnych plików"
 
-#: etc/options.php:103
+#: etc/options.php:104
 msgid "Select if you want to force the loading of Czech language rules."
 msgstr "Wybierz, jeżeli chcesz wymusić ładowanie reguł języka czeskiego."
 
-#: etc/options.php:102
+#: etc/options.php:103
 msgid "Czech"
 msgstr "Czeski"
 
-#: etc/options.php:99
+#: etc/options.php:100
 msgid "Select if you want to force the loading of Polish language rules."
 msgstr "Wybierz, jeżeli chcesz wymusić ładowanie reguł języka polskiego."
 
-#: etc/options.php:98
+#: etc/options.php:99
 msgid "Polish"
 msgstr "Polski"
 
-#: etc/options.php:95
+#: etc/options.php:96
 msgid "Select if you want the plugin to determine which file to load based on the site's language settings."
 msgstr "Wybierz, czy chcesz aby wtyczka określała, który plik załadować na podstawie ustawień językowych witryny."
 
-#: etc/options.php:94
+#: etc/options.php:95
 msgid "Try to use the site locale to determine the file name"
 msgstr "Spróbuj użyć ustawień regionalnych witryny, aby określić nazwę pliku"
 
-#: etc/options.php:90
+#: etc/options.php:91
 #: includes/iworks/orphans/class-iworks-orphans-site-health.php:167
 msgid "Language File"
 msgstr "Plik językowy"
 
-#: etc/options.php:84
+#: etc/options.php:85
 msgid "Terms"
 msgstr "Wartości"
 
-#: etc/options.php:292
+#: etc/options.php:294
 msgid "Enabled the substitution of orphans in Translations functions. <a href=\"https://developer.wordpress.org/themes/functionality/internationalization/\" target=\"_blank\">Read more.</a> <b>WARNING: this can slow your site!</b>"
 msgstr "Włączono zastępowanie sierot w funkcjach obsługi tłumaczeń. <a href=\"https://developer.wordpress.org/themes/functionality/internationalization/\" target=\"_blank\">Dowiedz się więcej.</a> <b>OSTRZEŻENIE: może to spowolnić witrynę!</b>"
 
-#: etc/options.php:291
+#: etc/options.php:293
 msgid "Translation Functions"
 msgstr "Funkcje obsługi tłumaczeń"
 
-#: etc/options.php:339
+#: etc/options.php:341
 msgid "Allow to ignore spaces in \"class\", \"style\" and \"data-*\" attributes."
 msgstr "Dodano ignorowanie spacji w atrybutach: \"class\", \"style\" and \"data-*\"."
 
-#: etc/options.php:337
+#: etc/options.php:339
 msgid "Protect Tag Attributes"
 msgstr "Ochrona atrybutów tagu"
 
-#: etc/options.php:322
+#: etc/options.php:324
 msgid "Enabled the substitution of orphans in the menu title."
 msgstr "Włącz obsługę sierotek w tytułach elementów menu."
 
-#: etc/options.php:320
+#: etc/options.php:322
 msgid "Menu Title"
 msgstr "Tytuły w menu"
 
@@ -182,126 +182,129 @@ msgstr "Tekst"
 msgid "Advanced Custom Fields"
 msgstr "Advanced Custom Fields"
 
-#: etc/options.php:431
+#: etc/options.php:433
 msgid "Integrations"
 msgstr "Integracje"
 
-#: etc/options.php:233
+#: etc/options.php:235
 msgid "Enabled the substitution of orphans in the widget blocks."
 msgstr "Włącz obsługę sierotek w blokach widżetów."
 
-#: etc/options.php:231
+#: etc/options.php:233
 msgid "Widget Block Content"
 msgstr "Treść bloku widżetów"
 
-#: etc/options.php:413
+#: etc/options.php:415
 msgid "I love what I do!"
 msgstr "Kocham to co robię!"
 
-#: etc/options.php:407 etc/options.php:510
+#: etc/options.php:409
+#: etc/options.php:512
 msgid "We are waiting for your message"
 msgstr "Czekamy na twoją wiadomość"
 
-#: etc/options.php:346
+#: etc/options.php:348
 msgid "Entries Custom Fields"
 msgstr "Własne pola we wpisach"
 
-#: etc/options.php:512
+#: etc/options.php:514
 msgctxt "link to support forum on WordPress.org"
 msgid "https://wordpress.org/support/plugin/sierotki/"
 msgstr "https://wordpress.org/support/plugin/sierotki/"
 
-#: etc/options.php:472
+#: etc/options.php:474
 msgctxt "plugin home page on WordPress.org"
 msgid "https://wordpress.org/plugins/sierotki/"
 msgstr "https://pl.wordpress.org/plugins/sierotki/"
 
-#: etc/options.php:313
+#: etc/options.php:315
 msgid "Allow to use plugin with another languages then Polish."
 msgstr "Pozwala na włączenie wtyczki dla innych języków niż język polski."
 
-#: etc/options.php:311
+#: etc/options.php:313
 #: includes/iworks/orphans/class-iworks-orphans-site-health.php:139
 msgid "Ignore Language"
 msgstr "Ignoruj język"
 
-#: etc/options.php:304
+#: etc/options.php:306
 msgid "Enabled the substitution of orphans in the author description."
 msgstr "Włącz obsługę sierotek w opisie autora."
 
-#: etc/options.php:303
+#: etc/options.php:305
 msgid "Author Description"
 msgstr "Opis autora"
 
-#: etc/options.php:281
+#: etc/options.php:283
 msgid "Miscellaneous"
 msgstr "Różne"
 
-#: etc/options.php:274
+#: etc/options.php:276
 msgid "Enabled the substitution of orphans in the taxonomy description."
 msgstr "Włącz obsługę sierotek w opisach taksonomii."
 
-#: etc/options.php:272
+#: etc/options.php:274
 msgid "Description"
 msgstr "Opis"
 
-#: etc/options.php:265
+#: etc/options.php:267
 msgid "Enabled the substitution of orphans in the taxonomy title."
 msgstr "Włącz obsługę sierotek w tytułach taksonomii."
 
-#: etc/options.php:164 etc/options.php:263
+#: etc/options.php:166
+#: etc/options.php:265
 msgid "Title"
 msgstr "Tytuł"
 
-#: etc/options.php:243 etc/options.php:248
+#: etc/options.php:245
+#: etc/options.php:250
 msgid "Taxonomies"
 msgstr "Taksonomie"
 
-#: etc/options.php:219
+#: etc/options.php:221
 msgid "Widget Text"
 msgstr "Tekst widżetu"
 
-#: etc/options.php:207
+#: etc/options.php:209
 msgid "Widget Title"
 msgstr "Tytuł widżetu"
 
-#: etc/options.php:200
+#: etc/options.php:202
 msgid "Widgets"
 msgstr "Widżety"
 
-#: etc/options.php:192
+#: etc/options.php:194
 msgid "Comments"
 msgstr "Komentarze"
 
-#: etc/options.php:182
+#: etc/options.php:184
 msgid "Content"
 msgstr "Treść"
 
-#: etc/options.php:173
+#: etc/options.php:175
 msgid "Excerpt"
 msgstr "Zajawka"
 
-#: etc/options.php:144
+#: etc/options.php:145
 msgid "Post Types"
 msgstr "Typy treści"
 
-#: etc/options.php:136
+#: etc/options.php:137
 msgid "Entries"
 msgstr "Treści"
 
-#: etc/options.php:76
+#: etc/options.php:77
 msgid "Orphans Configuration"
 msgstr "Konfiguracja sierotek"
 
-#: etc/options.php:221
+#: etc/options.php:223
 msgid "Enabled the substitution of orphans in the widget text."
 msgstr "Włącz obsługę sierotek w treści widżetu tekstowego."
 
-#: etc/options.php:209
+#: etc/options.php:211
 msgid "Enabled the substitution of orphans in the widget title."
 msgstr "Włącz obsługę sierotek w tytule widżetu."
 
-#: etc/options.php:331
+#: etc/options.php:333
 msgid "Allow to keep together phone number or strings with space between numbers."
 msgstr "Pozwala na nierozdzielanie numeru telefonu oraz liczb między którymi jest spacja."
 
@@ -315,28 +318,30 @@ msgstr "http://iworks.pl/"
 msgid "Marcin Pietrzak"
 msgstr "Marcin Pietrzak"
 
-#: includes/iworks/class-iworks-orphan.php:941
+#: includes/iworks/class-iworks-orphan.php:942
 msgid "Settings"
 msgstr "Ustawienia"
 
-#: etc/options.php:512
+#: etc/options.php:514
 msgid "WordPress Help Forum"
 msgstr "Forum pomocy WordPressa"
 
-#: etc/options.php:472
+#: etc/options.php:474
 msgid "Link to it so others can easily find it"
 msgstr "Odnośnik do wtyczki - żeby łatwo było znaleźć"
 
-#: etc/options.php:471
+#: etc/options.php:473
 msgid "Give it a five stars on WordPress.org"
 msgstr "Daj wtyczce pięć gwiazdek na WordPress.org"
 
-#: etc/options.php:469
+#: etc/options.php:471
 msgid "Below are some links to help spread this plugin to other users"
 msgstr "Poniższe odnośniki mogą pomóc innym w znalezieniu wtyczki"
 
 #. Plugin Name of the plugin
-#: sierotki.php etc/options.php:77 includes/iworks/class-iworks-orphan.php:1475
+#: sierotki.php
+#: etc/options.php:78
+#: includes/iworks/class-iworks-orphan.php:1470
 #: includes/iworks/orphans/class-iworks-orphans-site-health.php:91
 #: includes/iworks/orphans/class-iworks-orphans-site-health.php:253
 #: includes/iworks/orphans/class-iworks-orphans-site-health.php:297
@@ -344,31 +349,31 @@ msgstr "Poniższe odnośniki mogą pomóc innym w znalezieniu wtyczki"
 msgid "Orphans"
 msgstr "Sierotki"
 
-#: etc/options.php:129
+#: etc/options.php:130
 msgid "Use a comma to separate orphans."
 msgstr "Użyj przecinka do oddzielenia sierot."
 
-#: etc/options.php:127
+#: etc/options.php:128
 msgid "User Definied Orphans"
 msgstr "Własna definicja sierotek"
 
-#: etc/options.php:329
+#: etc/options.php:331
 msgid "Keep Numbers Together"
 msgstr "Trzymaj liczby razem"
 
-#: etc/options.php:184
+#: etc/options.php:186
 msgid "Enabled the substitution of orphans in the content."
 msgstr "Włącz obsługę sierotek w treści."
 
-#: etc/options.php:175
+#: etc/options.php:177
 msgid "Enabled the substitution of orphans in the excerpt."
 msgstr "Włącz obsługę sierotek w zajawce."
 
-#: etc/options.php:166
+#: etc/options.php:168
 msgid "Enabled the substitution of orphans in the post_title."
 msgstr "Włącz obsługę sierotek dla tytułów."
 
-#: etc/options.php:193
+#: etc/options.php:195
 msgid "Enabled the substitution of orphans in the comments."
 msgstr "Włącz obsługę sierotek w komentarzach."
 
@@ -382,11 +387,11 @@ msgstr ""
 msgid "PLUGIN_TAGLINE"
 msgstr ""
 
-#: etc/options.php:360
+#: etc/options.php:362
 msgid "Excluded CSS Classes"
 msgstr "Wykluczone klasy CSS"
 
-#: etc/options.php:362
+#: etc/options.php:364
 msgid "Use a comma to separate CSS class names. Elements carrying one of these classes (and their descendants) are not replaced. The class \"skip-orphans-check\" always works, even when this field is empty."
 msgstr "Oddziel przecinkami nazwy klas CSS. Elementy posiadające jedną z tych klas (wraz z elementami podrzędnymi) nie będą objęte zamianą. Klasa \"skip-orphans-check\" działa zawsze, nawet gdy to pole jest puste."
 

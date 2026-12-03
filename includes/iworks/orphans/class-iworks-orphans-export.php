@@ -99,7 +99,20 @@ jQuery(document).ready(function($) {
 	 * @return void Exits the script after sending the file.
 	 */
 	public function send_json() {
-		$add_wordpress_data = 'true' === filter_input( INPUT_POST, 'extra' );
+		/**
+		 * Capability + nonce checks, mirrored from the caller
+		 * (iworks_orphan::send_json()) as defense-in-depth.
+		 *
+		 * @since 3.6.0
+		 */
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		$nonce_value = sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) );
+		if ( empty( $nonce_value ) || ! wp_verify_nonce( $nonce_value, 'iworks_orphan_export' ) ) {
+			return;
+		}
+		$add_wordpress_data = 'true' === sanitize_text_field( wp_unslash( $_POST['extra'] ?? '' ) );
 		/**
 		 * data
 		 */
@@ -181,7 +194,7 @@ jQuery(document).ready(function($) {
 	 * @return mixed Filtered value.
 	 */
 	private function apply_legacy_filter( $old, $new, $value, ...$args ) {
-		$value = apply_filters( $new, $value, ...$args );
+		$value = apply_filters( $new, $value, ...$args ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- $new is always an iworks/orphans/* name passed by call sites.
 		if ( has_filter( $old ) ) {
 			$value = apply_filters_deprecated(
 				$old,

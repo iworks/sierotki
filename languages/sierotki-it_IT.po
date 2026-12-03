@@ -13,14 +13,14 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: GlotPress/4.0.1\n"
 
-#: etc/options.php:76
+#: etc/options.php:77
 msgid "Orphans Configuration"
 msgstr "Konfigurace sirotků"
 
 #. Plugin Name of the plugin
 #: sierotki.php
-#: etc/options.php:77
-#: includes/iworks/class-iworks-orphan.php:1475
+#: etc/options.php:78
+#: includes/iworks/class-iworks-orphan.php:1470
 #: includes/iworks/orphans/class-iworks-orphans-site-health.php:91
 #: includes/iworks/orphans/class-iworks-orphans-site-health.php:253
 #: includes/iworks/orphans/class-iworks-orphans-site-health.php:297
@@ -28,281 +28,281 @@ msgstr "Konfigurace sirotků"
 msgid "Orphans"
 msgstr "Orfane"
 
-#: etc/options.php:84
+#: etc/options.php:85
 msgid "Terms"
 msgstr "Podmínky"
 
-#: etc/options.php:90
+#: etc/options.php:91
 #: includes/iworks/orphans/class-iworks-orphans-site-health.php:167
 msgid "Language File"
 msgstr "Jazykový soubor"
 
-#: etc/options.php:94
+#: etc/options.php:95
 msgid "Try to use the site locale to determine the file name"
 msgstr "Zkuste k určení názvu souboru použít národní prostředí webu"
 
-#: etc/options.php:95
+#: etc/options.php:96
 msgid "Select if you want the plugin to determine which file to load based on the site's language settings."
 msgstr "Vyberte, zda chcete, aby plugin určil, který soubor načíst, na základě jazykového nastavení webu."
 
-#: etc/options.php:98
+#: etc/options.php:99
 msgid "Polish"
 msgstr "Polština"
 
-#: etc/options.php:99
+#: etc/options.php:100
 msgid "Select if you want to force the loading of Polish language rules."
 msgstr "Vyberte, pokud chcete vynutit načítání pravidel polského jazyka."
 
-#: etc/options.php:102
+#: etc/options.php:103
 msgid "Czech"
 msgstr "Čeština"
 
-#: etc/options.php:103
+#: etc/options.php:104
 msgid "Select if you want to force the loading of Czech language rules."
 msgstr "Vyberte, pokud chcete vynutit načítání pravidel českého jazyka."
 
-#: etc/options.php:106
+#: etc/options.php:107
 msgid "English"
 msgstr "Angličtina"
 
-#: etc/options.php:107
+#: etc/options.php:108
 msgid "Select if you want to force the loading of English short words."
 msgstr "Vyberte, pokud chcete vynutit načítání krátkých anglických slov."
 
-#: etc/options.php:110
+#: etc/options.php:111
 #: includes/iworks/orphans/class-iworks-orphans-site-health.php:169
 msgid "Do not load any files"
 msgstr "Nu încărca niciun fișier"
 
-#: etc/options.php:111
+#: etc/options.php:112
 msgid "Select if you want to rely only on your terms."
 msgstr "Vyberte, pokud se chcete spolehnout pouze na své podmínky."
 
-#: etc/options.php:127
+#: etc/options.php:128
 msgid "User Definied Orphans"
 msgstr "Uživatelem definovaní sirotci"
 
-#: etc/options.php:129
+#: etc/options.php:130
 msgid "Use a comma to separate orphans."
 msgstr "K oddělení sirotků použijte čárku."
 
-#: etc/options.php:136
+#: etc/options.php:137
 msgid "Entries"
 msgstr "Intrări"
 
-#: etc/options.php:144
+#: etc/options.php:145
 msgid "Post Types"
 msgstr "Tipuri de articol"
 
-#: etc/options.php:149
+#: etc/options.php:151
 msgid "Posts"
 msgstr "Příspěvky"
 
-#: etc/options.php:150
+#: etc/options.php:152
 msgid "Pages"
 msgstr "Stránky"
 
-#: etc/options.php:164
-#: etc/options.php:263
+#: etc/options.php:166
+#: etc/options.php:265
 msgid "Title"
 msgstr "Titlu"
 
-#: etc/options.php:166
+#: etc/options.php:168
 msgid "Enabled the substitution of orphans in the post_title."
 msgstr "Povoleno nahrazování sirotků v post_title."
 
-#: etc/options.php:173
+#: etc/options.php:175
 msgid "Excerpt"
 msgstr "Rezumat"
 
-#: etc/options.php:175
+#: etc/options.php:177
 msgid "Enabled the substitution of orphans in the excerpt."
 msgstr "Povoleno nahrazení sirotků v úryvku."
 
-#: etc/options.php:182
+#: etc/options.php:184
 msgid "Content"
 msgstr "Conținut"
 
-#: etc/options.php:184
+#: etc/options.php:186
 msgid "Enabled the substitution of orphans in the content."
 msgstr "Povoleno nahrazení sirotků v obsahu."
 
-#: etc/options.php:192
+#: etc/options.php:194
 msgid "Comments"
 msgstr "Comentarii"
 
-#: etc/options.php:193
+#: etc/options.php:195
 msgid "Enabled the substitution of orphans in the comments."
 msgstr "Povoleno nahrazování sirotků v komentářích."
 
-#: etc/options.php:200
+#: etc/options.php:202
 msgid "Widgets"
 msgstr "Piese"
 
-#: etc/options.php:207
+#: etc/options.php:209
 msgid "Widget Title"
 msgstr "Titlu piesă"
 
-#: etc/options.php:209
+#: etc/options.php:211
 msgid "Enabled the substitution of orphans in the widget title."
 msgstr "Povoleno nahrazování sirotků v názvu widgetu."
 
-#: etc/options.php:219
+#: etc/options.php:221
 msgid "Widget Text"
 msgstr "Text piesă"
 
-#: etc/options.php:221
+#: etc/options.php:223
 msgid "Enabled the substitution of orphans in the widget text."
 msgstr "Povoleno nahrazování sirotků v textu widgetu."
 
-#: etc/options.php:231
+#: etc/options.php:233
 msgid "Widget Block Content"
 msgstr "Obsah bloku widgetů"
 
-#: etc/options.php:233
+#: etc/options.php:235
 msgid "Enabled the substitution of orphans in the widget blocks."
 msgstr "Povoleno nahrazování sirotků v blocích widgetů."
 
-#: etc/options.php:243
-#: etc/options.php:248
+#: etc/options.php:245
+#: etc/options.php:250
 msgid "Taxonomies"
 msgstr "Taxonomii"
 
-#: etc/options.php:249
+#: etc/options.php:251
 msgid "Select the taxonomies where orphaned word substitution should be applied. This affects terms, categories, tags, and other custom taxonomies."
 msgstr "Vyberte taxonomie, u kterých se má použít nahrazování osiřelých slov. Toto ovlivní termíny, kategorie, tagy a další vlastní taxonomie."
 
-#: etc/options.php:265
+#: etc/options.php:267
 msgid "Enabled the substitution of orphans in the taxonomy title."
 msgstr "Povoleno nahrazování sirotků v názvu taxonomie."
 
-#: etc/options.php:272
+#: etc/options.php:274
 msgid "Description"
 msgstr "Descriere"
 
-#: etc/options.php:274
+#: etc/options.php:276
 msgid "Enabled the substitution of orphans in the taxonomy description."
 msgstr "Povoleno nahrazování sirotků v popisu taxonomie."
 
-#: etc/options.php:281
+#: etc/options.php:283
 msgid "Miscellaneous"
 msgstr "Diverse"
 
-#: etc/options.php:291
+#: etc/options.php:293
 msgid "Translation Functions"
 msgstr "Funkce překladu"
 
-#: etc/options.php:292
+#: etc/options.php:294
 msgid "Enabled the substitution of orphans in Translations functions. <a href=\"https://developer.wordpress.org/themes/functionality/internationalization/\" target=\"_blank\">Read more.</a> <b>WARNING: this can slow your site!</b>"
 msgstr "Povoleno nahrazování sirotků ve funkcích překladů. <a href=\"https://developer.wordpress.org/themes/functionality/internationalization/\" target=\"_blank\">Více informací.</a> <b>VAROVÁNÍ: Toto může zpomalit váš web!</b>"
 
-#: etc/options.php:303
+#: etc/options.php:305
 msgid "Author Description"
 msgstr "Descriere autor"
 
-#: etc/options.php:304
+#: etc/options.php:306
 msgid "Enabled the substitution of orphans in the author description."
 msgstr "Povoleno nahrazování sirotků v popisu autora."
 
-#: etc/options.php:311
+#: etc/options.php:313
 #: includes/iworks/orphans/class-iworks-orphans-site-health.php:139
 msgid "Ignore Language"
 msgstr "Ignoră limba"
 
-#: etc/options.php:313
+#: etc/options.php:315
 msgid "Allow to use plugin with another languages then Polish."
 msgstr "Povolit použití pluginu s jinými jazyky než polštinou."
 
-#: etc/options.php:320
+#: etc/options.php:322
 msgid "Menu Title"
 msgstr "Titlu meniu"
 
-#: etc/options.php:322
+#: etc/options.php:324
 msgid "Enabled the substitution of orphans in the menu title."
 msgstr "Povoleno nahrazování sirotků v názvu nabídky."
 
-#: etc/options.php:329
+#: etc/options.php:331
 msgid "Keep Numbers Together"
 msgstr "Udržovat čísla pohromadě"
 
-#: etc/options.php:331
+#: etc/options.php:333
 msgid "Allow to keep together phone number or strings with space between numbers."
 msgstr "Umožňuje uchovávat pohromadě telefonní číslo nebo řetězce s mezerami mezi čísly."
 
-#: etc/options.php:337
+#: etc/options.php:339
 msgid "Protect Tag Attributes"
 msgstr "Chránit tagy atributů"
 
-#: etc/options.php:339
+#: etc/options.php:341
 msgid "Allow to ignore spaces in \"class\", \"style\" and \"data-*\" attributes."
 msgstr "Povolit ignorování mezer v atributech „class“, „style“ a „data-*“."
 
-#: etc/options.php:346
+#: etc/options.php:348
 msgid "Entries Custom Fields"
 msgstr "Položky vlastních polí"
 
-#: etc/options.php:348
+#: etc/options.php:350
 msgid "Use a comma to separate custom fields name (meta fields)."
 msgstr "Použijte čárku pro oddělení názvů uživatelských polí (meta pole)."
 
-#: etc/options.php:370
+#: etc/options.php:372
 msgid "Export/Import"
 msgstr "Export/Import"
 
-#: etc/options.php:375
+#: etc/options.php:377
 msgid "Export"
 msgstr "Exportovat"
 
-#: etc/options.php:380
+#: etc/options.php:382
 msgid "Add extra information"
 msgstr "Přidat další informace"
 
-#: etc/options.php:382
+#: etc/options.php:384
 msgid "Add site configuration data like language, url. Nothing sensitive."
 msgstr "Přidat konfigurační data webu, jako je jazyk, adresa URL. Nic citlivého."
 
-#: etc/options.php:389
+#: etc/options.php:391
 msgid "Export JSON"
 msgstr "Exportovat JSON"
 
-#: etc/options.php:395
+#: etc/options.php:397
 msgid "Import"
 msgstr "Importovat"
 
-#: etc/options.php:407
-#: etc/options.php:510
+#: etc/options.php:409
+#: etc/options.php:512
 msgid "We are waiting for your message"
 msgstr "Așteptăm mesajul tău"
 
-#: etc/options.php:413
+#: etc/options.php:415
 msgid "I love what I do!"
 msgstr "Îmi place ceea ce fac!"
 
-#: etc/options.php:431
+#: etc/options.php:433
 msgid "Integrations"
 msgstr "Integrări"
 
-#: etc/options.php:469
+#: etc/options.php:471
 msgid "Below are some links to help spread this plugin to other users"
 msgstr "Qui di seguito sono riportati alcuni link che ti possono aiutare a diffondere questo plugin presso altri utenti"
 
-#: etc/options.php:471
+#: etc/options.php:473
 msgid "Give it a five stars on WordPress.org"
 msgstr "Acordă-i 5 stele pe WordPress.org"
 
-#: etc/options.php:472
+#: etc/options.php:474
 msgid "Link to it so others can easily find it"
 msgstr "Linkalo cosicché altri possano trovarlo facilmente"
 
-#: etc/options.php:512
+#: etc/options.php:514
 msgid "WordPress Help Forum"
 msgstr "Forum di aiuto di Wordpress"
 
-#: etc/options.php:533
+#: etc/options.php:535
 msgid "Import JSON"
 msgstr "Importovat JSON"
 
-#: includes/iworks/class-iworks-orphan.php:941
+#: includes/iworks/class-iworks-orphan.php:942
 msgid "Settings"
 msgstr "Proprietà"
 
@@ -362,22 +362,22 @@ msgstr "Marcin Pietrzak"
 msgid "http://iworks.pl/"
 msgstr "http://iworks.pl/"
 
-#: etc/options.php:471
+#: etc/options.php:473
 msgctxt "link to add new review page on WordPress.org"
 msgid "https://wordpress.org/support/plugin/sierotki/reviews/#new-post"
 msgstr "https://wordpress.org/support/plugin/sierotki/reviews/#new-post"
 
-#: etc/options.php:472
+#: etc/options.php:474
 msgctxt "plugin home page on WordPress.org"
 msgid "https://wordpress.org/plugins/sierotki/"
 msgstr "https://wordpress.org/plugins/sierotki/"
 
-#: etc/options.php:512
+#: etc/options.php:514
 msgctxt "link to support forum on WordPress.org"
 msgid "https://wordpress.org/support/plugin/sierotki/"
 msgstr "https://wordpress.org/support/plugin/sierotki/"
 
-#: etc/options.php:360
+#: etc/options.php:362
 #, fuzzy
 msgid "Excluded CSS Classes"
 msgstr "Wykluczone klasy CSS"
@@ -407,7 +407,7 @@ msgstr ""
 msgid "PLUGIN_TAGLINE"
 msgstr ""
 
-#: etc/options.php:362
+#: etc/options.php:364
 msgid "Use a comma to separate CSS class names. Elements carrying one of these classes (and their descendants) are not replaced. The class \"skip-orphans-check\" always works, even when this field is empty."
 msgstr ""
 

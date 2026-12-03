@@ -25,7 +25,7 @@ An *orphan* in typography is a short word (often a single character) left isolat
 - **Non-Destructive:** The plugin does not alter your original content in the database; changes are applied only when content is displayed.
 - **Builder and Plugin Integration:** Seamless compatibility with popular page builders like Bricks, Divi, Muffin (beTheme), WPBakery, and Advanced Custom Fields.
 - **Flexible Usage:** Apply orphan fixes to custom fields or any string using provided filters.
-- **Site Health Check:** Warns in Site Health when the plugin is active but its language configuration means it does nothing on your site.
+- **Site Health Check:** Warns in Site Health when the plugin is active but its language configuration means it does nothing on your site, and shows the plugin's full language and replacement configuration in the Site Health Info tab.
 
 = How It Works =
 Once activated, Orphans automatically processes your posts, pages, and other content post types, fixing orphaned words on the fly. You can customize its behavior through the settings panel found under Appearance > Orphans, or extend functionality with WordPress filters for advanced use cases.
@@ -110,6 +110,10 @@ Older changelog entries (3.2.x and below) live in [CHANGELOG.md](https://github.
 * The settings-export file is now prefixed with `sierotki-`, and the lowercased site name plus a short site-identifier hash in the filename are fully sanitized.
 * Hardened the GitHub update check by switching to `wp_safe_remote_get()`.
 * New `iworks/orphans/skip-classes` filter (issue #18) - elements carrying one of the listed CSS classes (and their descendants) are excluded from replacement. The class `skip-orphans-check` works out of the box, so you can exclude any block or builder element without code. Additional class names can also be set in the "Excluded CSS Classes" field on the settings page.
+* Site Health integration: a new status test warns when the plugin is active but does nothing for the current site language (and the "Ignore Language" option is off, or the language file is missing), with a direct link to the settings page. A new "Orphans" section in Site Health's Info tab shows the locale, language handling, resolved term file, loaded orphan terms, replacement targets and excluded CSS classes.
+* Security hardening: configuration import and export now verify the capability and nonce locally in the import/export classes (defense-in-depth on top of the existing checks), and all request input is sanitized with `sanitize_text_field( wp_unslash() )` instead of `filter_input()`.
+* Remaining legacy `orphan_*` filter names migrated to the namespaced schema: `iworks/orphans/skip-replacement`, `-allowed-filters`, `-replace-gettext`, `-replace-acf`, `-get-post-types` and `-options-cached` - old names still work as deprecated (3.7.0) fallbacks.
+* New prefixed function aliases `iworks_orphans_get_options()` and `iworks_orphans_options()`; the legacy `get_orphan_options()` / `orphans_indicator_options()` names keep working.
 * Updated the bundled iWorks libraries: rate module 2.3.3 (security improvements, anniversary message no longer shows too early) and options module (cleanup).
 
 = 3.5.1 - 2026-11-12 =

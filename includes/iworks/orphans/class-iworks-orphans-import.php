@@ -97,6 +97,22 @@ jQuery(document).ready(function($) {
 
 	public function import_json() {
 		/**
+		 * Capability check: only users who may manage plugin options.
+		 *
+		 * The caller (iworks_orphan::import_json()) performs the same
+		 * checks; they are repeated here as defense-in-depth so this
+		 * method is safe no matter how it is invoked.
+		 *
+		 * @since 3.6.0
+		 */
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+		$nonce = sanitize_text_field( wp_unslash( $_POST['nonce'] ?? '' ) );
+		if ( empty( $nonce ) || ! wp_verify_nonce( $nonce, 'iworks_orphan_import' ) ) {
+			return;
+		}
+		/**
 		 * validate upload
 		 *
 		 * @since 3.4.5
@@ -108,7 +124,7 @@ jQuery(document).ready(function($) {
 			$this->add_message_fail();
 			return;
 		}
-		$file = $_FILES['iworks_orphan_import_file'];
+		$file = $_FILES['iworks_orphan_import_file']; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- only error code / tmp_name are read; file content is JSON-validated.
 		if (
 			! isset( $file['error'] )
 			|| UPLOAD_ERR_OK !== $file['error']

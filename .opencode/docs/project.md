@@ -196,11 +196,25 @@ Sources contain literal placeholders (`PLUGIN_VERSION`, `PLUGIN_TILL_YEAR`,
   `iworks/orphans/export/plugins|theme` (was `iworks_orphans_export_plugins|_theme`),
   `iworks/orphans/replace` (was `iworks_orphan_replace`, consumed),
   `iworks/orphans/etc/config/integrations` (was `orphans/etc/config/integrations`),
+  `iworks/orphans/get-post-types` (was `orphan_get_post_types`),
+  `iworks/orphans/skip-replacement` (was `orphan_skip_replacement`),
+  `iworks/orphans/allowed-filters` (was `orphan_allowed_filters`),
+  `iworks/orphans/replace-gettext` (was `orphan_replace_gettext`),
+  `iworks/orphans/replace-acf` (was `orphan_replace_acf`),
+  `iworks/orphans/options-cached` (was `orphans_indicator_options_cached`),
   `iworks/orphans/use-options-cache` (was `orphans_indicator_options_use_cache`).
-  Unchanged public `orphan_*` filters: `orphan_replace`, `orphan_skip_replacement`,
-  `orphan_get_terms`, `orphan_allowed_filters`, `orphan_replace_acf`,
-  `orphan_replace_gettext`. The vendor-applied alias
+  Unchanged public `orphan_*` filters: `orphan_replace`, `orphan_get_terms`
+  (the latter is the plugin's internal consumer registration — code that
+  supplies terms should use `iworks/orphans/terms`).
+  Global functions: prefixed aliases `iworks_orphans_get_options()` and
+  `iworks_orphans_options()` (since 3.6.0) wrap the legacy
+  `get_orphan_options()` / `orphans_indicator_options()` names, which keep
+  working. The vendor-applied alias
   `index_iworks_orphan_post_type_data` is untouched (iworks_options contract).
+  Import (`iWorks_Orphans_Import::import_json()`) and export
+  (`iWorks_Orphans_Export::send_json()`) re-verify capability + nonce locally
+  (defense-in-depth); request input is sanitized with
+  `sanitize_text_field( wp_unslash() )`, not `filter_input()`.
 
 ## Known pitfalls (do not fix without approval)
 

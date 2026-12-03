@@ -88,6 +88,17 @@ function get_orphan_options() {
 }
 
 /**
+ * Prefixed alias of get_orphan_options().
+ *
+ * @since 3.6.0
+ *
+ * @return iworks_options Initialized instance of the iWorks options class.
+ */
+function iworks_orphans_get_options() {
+	return get_orphan_options();
+}
+
+/**
  * Handles plugin activation.
  *
  * Initializes plugin options and sets autoload status to 'yes' for better performance.

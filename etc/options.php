@@ -24,7 +24,7 @@ defined( 'ABSPATH' ) || exit;
  * @return mixed Filtered value.
  */
 function iworks_orphans_apply_legacy_filter( $old, $new, $value, ...$args ) {
-	$value = apply_filters( $new, $value, ...$args );
+	$value = apply_filters( $new, $value, ...$args ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.DynamicHooknameFound -- $new is always an iworks/orphans/* name passed by call sites.
 	if ( has_filter( $old ) ) {
 		$value = apply_filters_deprecated(
 			$old,
@@ -56,8 +56,9 @@ function orphans_indicator_options() {
 	) ) {
 		$cached = wp_cache_get( 'orphans_indicator_options', 'iworks_orphans' );
 		if ( ! empty( $cached ) ) {
-			return apply_filters(
+			return iworks_orphans_apply_legacy_filter(
 				'orphans_indicator_options_cached',
+				'iworks/orphans/options-cached',
 				$cached
 			);
 		}
@@ -65,7 +66,7 @@ function orphans_indicator_options() {
 	/**
 	 * Query Monitor profiling
 	 */
-	do_action( 'qm/start', 'orphans_indicator_options' );
+	do_action( 'qm/start', 'orphans_indicator_options' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Query Monitor's profiling hook.
 	$options = array();
 	/**
 	 * main settings
@@ -143,8 +144,9 @@ function orphans_indicator_options() {
 				'type'              => 'select2',
 				'th'                => __( 'Post Types', 'sierotki' ),
 				'default'           => array( 'post', 'page' ),
-				'options'           => apply_filters(
+				'options'           => iworks_orphans_apply_legacy_filter(
 					'orphan_get_post_types',
+					'iworks/orphans/get-post-types',
 					array(
 						'post' => __( 'Posts', 'sierotki' ),
 						'page' => __( 'Pages', 'sierotki' ),
@@ -445,7 +447,7 @@ function orphans_indicator_options() {
 	/**
 	 * Query Monitor profiling
 	 */
-	do_action( 'qm/stop', 'orphans_indicator_options' );
+	do_action( 'qm/stop', 'orphans_indicator_options' ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound -- Query Monitor's profiling hook.
 	return $options;
 }
 
@@ -549,6 +551,17 @@ function iworks_orphans_options_import() {
  */
 function iworks_orphans_sanitize_callback_multiple( $value ) {
 	return $value;
+}
+
+/**
+ * Prefixed alias of orphans_indicator_options().
+ *
+ * @since 3.6.0
+ *
+ * @return array Associative array of plugin options and their configurations.
+ */
+function iworks_orphans_options() {
+	return orphans_indicator_options();
 }
 
 
