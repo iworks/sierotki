@@ -12,6 +12,7 @@ import {
   readdirSync,
   readFileSync,
   rmSync,
+  writeFileSync,
 } from "node:fs";
 import archiver from "archiver";
 import { log } from "./consoleHelpers.mjs";
@@ -120,6 +121,29 @@ export async function makeZip(flavor) {
     replacePlaceholders(dest);
   }
   log(`makeZip — ${files.length} files staged for ${flavor}`, "i");
+
+  // Ensure every directory has an index.php guard ("Silence is golden.").
+  // Generated, not copied — vendored submodules don't carry guards. Walk the
+  // staged tree (not just file parents) so file-less directories are covered.
+  let guards = 0;
+  const dirs = new Set(["."]);
+  for (const rel of files) {
+    let dir = dirname(rel);
+    while (dir !== "." && !dirs.has(dir)) {
+      dirs.add(dir);
+      dir = dirname(dir);
+    }
+  }
+  for (const rel of dirs) {
+    const guard = join(stagingDir, rel, "index.php");
+    if (!existsSync(guard)) {
+      writeFileSync(guard, "<?php\n// Silence is golden.\n");
+      guards++;
+    }
+  }
+  if (guards) {
+    log(`makeZip — ${guards} index.php guards added for ${flavor}`, "i");
+  }
 
   // Zip (level 9), wrapper folder {name}/ inside.
   await new Promise((resolveZip, rejectZip) => {

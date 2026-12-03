@@ -20,31 +20,31 @@
 
 ## Files (`bundler/`)
 
-| File                | Role                                                                                          |
-| ------------------- | --------------------------------------------------------------------------------------------- |
-| `index.js`          | Modes: `dev` (default) / `build` / `build:wporg` / `build:github` / `i18n` / `test` |
-| `config.mjs`        | Paths, names (from `package.json`), placeholder patterns (incl. CHANGELOG.md relative-link → full-URL rewriting), release copy rules per flavor. `CHANGELOG.md` (and other dev files) are excluded from both ZIPs |
-| `pipelines.mjs`     | Prettier pass + clean (no asset pipelines — no CSS/JS in this plugin)                          |
-| `tools.mjs`         | In-process APIs (prettier, atomic writes, glob helpers)                                        |
-| `makeZip.mjs`       | Staging copy → placeholder replacement → ZIP (archiver, level 9)                               |
-| `makePot.mjs`       | wp-cli i18n: `make-pot` → `update-po` (→ `make-mo` for github)                                 |
-| `spawnAsync.mjs`    | `child_process.spawn` wrapper with captured output                                             |
-| `consoleHelpers.mjs`, `progressBar.mjs` | Logging, timing, build progress bar                                        |
+| File                                    | Role                                                                                                                                                                                                              |
+| --------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `index.js`                              | Modes: `dev` (default) / `build` / `build:wporg` / `build:github` / `i18n` / `test`                                                                                                                               |
+| `config.mjs`                            | Paths, names (from `package.json`), placeholder patterns (incl. CHANGELOG.md relative-link → full-URL rewriting), release copy rules per flavor. `CHANGELOG.md` (and other dev files) are excluded from both ZIPs |
+| `pipelines.mjs`                         | Prettier pass + clean (no asset pipelines — no CSS/JS in this plugin)                                                                                                                                             |
+| `tools.mjs`                             | In-process APIs (prettier, atomic writes, glob helpers)                                                                                                                                                           |
+| `makeZip.mjs`                           | Staging copy → placeholder replacement → index.php guards → ZIP (archiver, level 9)                                                                                                                               |
+| `makePot.mjs`                           | wp-cli i18n: `make-pot` → `update-po` (→ `make-mo` for github)                                                                                                                                                    |
+| `spawnAsync.mjs`                        | `child_process.spawn` wrapper with captured output                                                                                                                                                                |
+| `consoleHelpers.mjs`, `progressBar.mjs` | Logging, timing, build progress bar                                                                                                                                                                               |
 
 All names derive from `package.json` (`name`, `title`, `version`, `homepage`,
 `repository.website`, `requires`, `tested`, `tags`) at runtime.
 
 ## Modes (`bun run ...`)
 
-| Command                | Description                                                                                  |
-| ---------------------- | -------------------------------------------------------------------------------------------- |
-| `bun run dev`          | Watcher: `assets/scripts/src/**` → prettier (200 ms debounce); no ZIP, no i18n               |
-| `bun run build`        | Both flavors back-to-back: github + wporg, then Plugin Check on the wporg release            |
-| `bun run build:wporg`  | Production → `release/wporg/{name}.zip`                                                       |
-| `bun run build:github` | Production + `.mo` → `release/github/{name}.zip`                                              |
-| `bun run i18n`         | Translations only (`.pot` + `.po` update)                                                     |
-| `bun run test`         | PHPUnit (no `tests/` dir in this repo — will fail gracefully)                                 |
-| `bun run update-libs`  | `git pull` inside the iWorks submodules (`includes/iworks/{options,rate}`) — manual task      |
+| Command                | Description                                                                              |
+| ---------------------- | ---------------------------------------------------------------------------------------- |
+| `bun run dev`          | Watcher: `assets/scripts/src/**` → prettier (200 ms debounce); no ZIP, no i18n           |
+| `bun run build`        | Both flavors back-to-back: github + wporg, then Plugin Check on the wporg release        |
+| `bun run build:wporg`  | Production → `release/wporg/{name}.zip`                                                  |
+| `bun run build:github` | Production + `.mo` → `release/github/{name}.zip`                                         |
+| `bun run i18n`         | Translations only (`.pot` + `.po` update)                                                |
+| `bun run test`         | PHPUnit (no `tests/` dir in this repo — will fail gracefully)                            |
+| `bun run update-libs`  | `git pull` inside the iWorks submodules (`includes/iworks/{options,rate}`) — manual task |
 
 ## Build pipeline (`bun run build:wporg`, 6 steps)
 
